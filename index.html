@@ -6,15 +6,15 @@
   <title>PKAuto — Auto MU Lục Địa VNG (Miễn Phí)</title>
   <style>
     :root {
-      --bg: #080d18;
-      --card: #101829;
-      --border: #23334f;
+      --bg: #070c17;
+      --card: #0f172a;
+      --card-hi: #152238;
+      --border: #23344f;
       --text: #e8f0fe;
       --muted: #94a3b8;
       --gold: #fbbf24;
       --green: #22c55e;
       --blue: #38bdf8;
-      --purple: #8b5cf6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -24,117 +24,142 @@
       line-height: 1.55;
       min-height: 100vh;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 44px; }
     .hero {
       text-align: center;
-      padding: 34px 20px 28px;
-      background: linear-gradient(145deg, rgba(16, 24, 41, 0.94), rgba(11, 17, 30, 0.94));
+      padding: 28px 20px 24px;
+      background: linear-gradient(145deg, rgba(16, 24, 41, 0.96), rgba(10, 16, 30, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .badge {
+    .free-pill {
       display: inline-block;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      color: #052e16;
-      background: linear-gradient(90deg, #4ade80, #22c55e);
-      margin-bottom: 14px;
-    }
-    .free-banner {
-      margin: 0 auto 20px;
-      max-width: 780px;
-      padding: 18px 22px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(22, 163, 74, 0.28), rgba(234, 179, 8, 0.18));
-      border: 2px solid #4ade80;
-      box-shadow: 0 0 28px rgba(34, 197, 94, 0.28);
-    }
-    .free-banner .free-title {
-      font-size: clamp(20px, 3.6vw, 30px);
-      font-weight: 900;
-      color: #4ade80;
+      font-weight: 800;
       letter-spacing: 0.3px;
-      text-shadow: 0 2px 12px rgba(34, 197, 94, 0.35);
-      margin-bottom: 6px;
-    }
-    .free-banner .free-desc {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: #fef08a;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(26px, 5vw, 40px);
+      font-size: clamp(26px, 5vw, 38px);
       font-weight: 800;
       letter-spacing: -0.5px;
       background: linear-gradient(90deg, #fff, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .sub {
       color: var(--muted);
-      font-size: 15px;
-      max-width: 650px;
-      margin: 0 auto 24px;
+      font-size: 14.5px;
+      max-width: 640px;
+      margin: 0 auto 20px;
     }
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
     }
     .btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 18px;
-      border-radius: 14px;
+      padding: 15px 16px;
+      border-radius: 13px;
       text-decoration: none;
       color: #fff;
       font-weight: 700;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
-    .btn span.title { font-size: 16px; }
-    .btn span.desc { font-size: 12px; font-weight: 500; opacity: 0.9; margin-top: 3px; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
+    .btn .title { font-size: 15.5px; }
+    .btn .desc { font-size: 12px; font-weight: 500; opacity: 0.92; margin-top: 3px; }
     .btn-apk { background: linear-gradient(135deg, #16a34a, #15803d); }
-    .btn-emu { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    .btn-pc  { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .btn-ios { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .btn-pc  { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
     .zalo-bar {
-      margin-top: 18px;
+      margin-top: 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
-      align-items: center;
     }
     .btn-zalo {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
+      gap: 7px;
+      padding: 9px 18px;
       border-radius: 10px;
       background: #0068ff;
       color: #fff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
+      transition: opacity 0.15s ease;
     }
-    .btn-zalo:hover { background: #0054cc; }
-    .section { margin-top: 26px; }
-    .section h2 {
-      font-size: 19px;
-      margin-bottom: 12px;
-      color: var(--gold);
+    .btn-zalo.grp { background: #059669; }
+    .btn-zalo:hover { opacity: 0.9; }
+
+    .section { margin-top: 24px; }
+    .sec-head {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 12px;
     }
+    .sec-head h2 { font-size: 18px; color: var(--gold); }
+    .sec-head span { font-size: 12.5px; color: var(--muted); }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 680px) {
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+    .preview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .preview-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .preview-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #060a12;
+      display: block;
+    }
+    .preview-card .cap {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .preview-card .cap strong {
+      display: block;
+      font-size: 13.5px;
+      color: #f1f5f9;
+      margin-bottom: 2px;
+    }
+    .preview-card .cap span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -143,119 +168,22 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 13px;
+      padding: 14px 15px;
     }
-    .card h3 { font-size: 15px; color: var(--blue); margin-bottom: 6px; }
-    .card p { font-size: 13px; color: var(--muted); }
+    .card h3 { font-size: 14.5px; color: var(--blue); margin-bottom: 5px; }
+    .card p { font-size: 12.8px; color: var(--muted); }
+
     .guide {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    .guide ol { padding-left: 18px; font-size: 14px; color: #cbd5e1; }
-    .guide li + li { margin-top: 8px; }
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-    }
-    .p-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .p-card:hover, .p-card.active {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-      background: #142038;
-    }
-    .p-card .p-name { font-size: 14px; font-weight: 700; color: #e2e8f0; }
-    .p-card .p-val { font-size: 20px; font-weight: 800; color: var(--gold); margin: 6px 0 4px; }
-    .p-card .p-note { font-size: 12px; color: var(--muted); }
-    .p-tag {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-    }
-    .promo-banner {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 13px;
+      padding: 14px 18px;
       font-size: 13.5px;
-      color: #fde68a;
-    }
-    .order-box {
-      margin-top: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #0a101d;
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus { border-color: var(--blue); }
-    .btn-order {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .order-out {
-      grid-column: 1 / -1;
-      font-size: 13px;
       color: #cbd5e1;
-      background: #0a101d;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: none;
     }
-    .qr-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .qr-wrap img {
-      width: 190px;
-      height: auto;
-      border-radius: 10px;
-      background: #fff;
-      padding: 6px;
-    }
-    .qr-info { flex: 1; min-width: 220px; font-size: 13.5px; line-height: 1.7; }
-    .qr-info strong { color: var(--gold); }
+    .guide ul { list-style: none; }
+    .guide li + li { margin-top: 7px; }
     code {
       background: rgba(56, 189, 248, 0.12);
       color: var(--blue);
@@ -263,275 +191,182 @@
       border-radius: 5px;
       font-size: 12.5px;
     }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .preview-card {
-      background: #0a101d;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .preview-card img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-    .preview-card .cap {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
     footer {
       text-align: center;
-      margin-top: 32px;
+      margin-top: 26px;
       color: #64748b;
-      font-size: 12.5px;
+      font-size: 12px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 16, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box { max-width: 1120px; width: 100%; text-align: center; }
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-cap {
+      margin-top: 10px;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="free-banner">
-        <div class="free-title">🔥 AUTO ĐANG NÂNG CẤP — DÙNG FREE 100%!</div>
-        <div class="free-desc">Rất mong anh em trải nghiệm &amp; gửi góp ý (lỗi, tính năng mới, tối ưu...) để Auto ngày càng hoàn thiện hơn!</div>
-        <div style="margin-top:12px;">
-          <a class="btn-zalo" style="background:linear-gradient(135deg,#16a34a,#0284c7);font-size:15px;padding:11px 22px;" href="https://zalo.me/g/oxcmvwlh5rzxnofv7udc" target="_blank" rel="noopener">
-            💬 Tham Gia Nhóm Zalo Góp Ý Auto
-          </a>
-        </div>
-      </div>
+      <div class="free-pill">MIỄN PHÍ 100% • TẢI LÀ SÀI LUÔN (KHÔNG CẦN KEY)</div>
       <h1>PKAuto — MU Lục Địa VNG</h1>
       <p class="sub">
-        Menu nổi trực tiếp trong game cho điện thoại Android &amp; tool quản lý dàn giả lập LDPlayer PC.
-        Săn Boss theo từng tọa độ, đi hoạt động tự động, Chợ &amp; Đấu giá thông minh.
+        Menu nổi trực tiếp trên điện thoại Android / iOS &amp; Tool quản lý dàn giả lập PC.
+        Cài 1 lần duy nhất — mọi bản vá &amp; tính năng mới tự động cập nhật.
       </p>
 
       <div class="dl-grid">
         <a class="btn btn-apk" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">
           <span class="title">📱 Tải Bản Android (.APK)</span>
-          <span class="desc">Cài trực tiếp trên Android • Có sẵn Menu nổi</span>
+          <span class="desc">Cài trực tiếp trên ĐT • Có sẵn Menu nổi</span>
         </a>
-        <a class="btn btn-pc" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
+        <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
           <span class="title">🍎 Tải Bản iPhone / iPad (.IPA)</span>
           <span class="desc">Cài qua Sideloadly / AltStore / ESign / TrollStore</span>
         </a>
-        <a class="btn btn-emu" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_Setup.zip">
+        <a class="btn btn-pc" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_Setup.zip">
           <span class="title">💻 Tải Tool Giả Lập PC (.ZIP)</span>
-          <span class="desc">File cài siêu nhẹ • Giải nén mở PKAuto_Setup tự cài 100%</span>
+          <span class="desc">Quản lý nhiều giả lập • Đồng bộ cấu hình</span>
         </a>
       </div>
 
       <div class="zalo-bar">
-        <a class="btn-zalo" style="background:#059669;" href="https://zalo.me/g/oxcmvwlh5rzxnofv7udc" target="_blank" rel="noopener">
-          👥 Nhóm Zalo Góp Ý &amp; Báo Lỗi
+        <a class="btn-zalo grp" href="https://zalo.me/g/oxcmvwlh5rzxnofv7udc" target="_blank" rel="noopener">
+          👥 Nhóm Zalo Cộng Đồng &amp; Góp Ý
         </a>
         <a class="btn-zalo" href="https://zalo.me/0969455221" target="_blank" rel="noopener">
-          💬 Liên Hệ Zalo Hỗ Trợ / Nhận KEY FREE: 0969 455 221
+          💬 Zalo Hỗ Trợ: 0969 455 221
         </a>
       </div>
     </div>
 
     <div class="section">
-      <h2>📸 Giao Diện Auto Trực Tiếp Trong Game</h2>
+      <div class="sec-head">
+        <h2>📸 Điểm Nhấn Giao Diện Hiện Tại</h2>
+        <span>Bấm vào ảnh để phóng to xem chi tiết</span>
+      </div>
       <div class="preview-grid">
-        <div class="preview-card">
-          <img src="auto_main.jpg" alt="Menu Auto chính trong game" loading="lazy" />
-          <div class="cap">Tab Auto Chính • Săn Boss, Train, PK, Hoạt Động &amp; NV</div>
+        <div class="preview-card" data-cap="Nút nổi PK &amp; Bảng trạng thái trực tiếp trong game (không che màn hình)">
+          <img src="auto_hud.jpg" alt="Icon nổi PK và trạng thái trực tiếp" loading="lazy" />
+          <div class="cap">
+            <strong>Icon Nổi PK &amp; Theo Dõi Trực Tiếp</strong>
+            <span>Hiện Đang làm / Tiếp theo / Hoạt động / MC hôm nay gọn góc trái</span>
+          </div>
         </div>
-        <div class="preview-card">
-          <img src="auto_boss_multi.jpg" alt="Săn Boss Nhiều Map tự động" loading="lazy" />
-          <div class="cap">Săn Boss Nhiều Map • Tự lọc theo Lv, Đổi kênh &amp; Hit Run</div>
+        <div class="preview-card" data-cap="Menu Chính PKAuto: Săn Boss, Train, PK Hit &amp; Run, Buff Elf &amp; 28 Hoạt Động">
+          <img src="auto_main.jpg" alt="Menu Auto chính và 28 hoạt động" loading="lazy" />
+          <div class="cap">
+            <strong>Menu Chính · Auto PK · 28 Hoạt Động</strong>
+            <span>Tích từng hoạt động, mở nhanh Kho / Ghép, giảm lag 45s &amp; kéo xe</span>
+          </div>
         </div>
-        <div class="preview-card">
-          <img src="auto_utils.jpg" alt="Cài đặt Tiện Ích tự động" loading="lazy" />
-          <div class="cap">Tiện Ích • Nhặt &amp; Bơm, Chợ &amp; Đấu Giá, Thu Hồi Đồ, Auto Chat</div>
+        <div class="preview-card" data-cap="Săn Boss Nhiều Map: Chọn từng tọa độ, lọc Ngọc Thạch / Hoàng Kim &amp; đảo kênh">
+          <img src="auto_boss_multi.jpg" alt="Săn Boss nhiều map theo tọa độ" loading="lazy" />
+          <div class="cap">
+            <strong>Săn Boss Nhiều Map &amp; Tọa Độ Riêng</strong>
+            <span>Chọn từng con Boss theo map, lọc NT/HK, né người &amp; dùng Con dấu</span>
+          </div>
+        </div>
+        <div class="preview-card" data-cap="Tool PC PKAuto: Quản lý nhiều giả lập, đổi IP/Proxy &amp; Đồng bộ Auto 6 nhóm">
+          <img src="auto_pc_sync.jpg" alt="Tool PC Đồng bộ Auto 6 nhóm" loading="lazy" />
+          <div class="cap">
+            <strong>Tool PC · Đồng Bộ 6 Nhóm (Smart Merge)</strong>
+            <span>Trộn đúng mục chọn sang nhiều giả lập theo ID / Server / Nhân vật</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="section">
-      <h2>💎 Gói Mua KEY (Đang Tạm Đóng)</h2>
-      <div class="promo-banner" style="margin-top:0;">
-        🚧 <strong>Tạm đóng các gói mua:</strong> Auto đang trong quá trình nâng cấp &amp; hoàn thiện (hiện tại dùng miễn phí). Các gói mua sẽ được mở lại sau.
+      <div class="sec-head">
+        <h2>⚡ Tính Năng Nổi Bật</h2>
       </div>
-      <!-- Tạm đóng các gói mua để hoàn thiện sau
-      <div class="price-grid" id="pkgGrid">
-        <div class="p-card" data-code="TEST" data-price="0" data-pkg="Test 3 Ngày (Miễn phí)">
-          <div class="p-name">Dùng Thử</div>
-          <div class="p-note">Test full 3 ngày</div>
-          <span class="p-tag">Miễn phí</span>
-        </div>
-        <div class="p-card" data-code="1A" data-price="30000" data-pkg="30xu — 1 Acc / Tháng">
-          <div class="p-name">30xu</div>
-          <div class="p-note">1 tháng • 1 nhân vật</div>
-        </div>
-        <div class="p-card" data-code="1T" data-price="100000" data-pkg="100xu — Full 1 Tuần">
-          <div class="p-name">100xu</div>
-          <div class="p-note">1 tuần • Không giới hạn nick</div>
-        </div>
-        <div class="p-card active" data-code="VV" data-price="2000000" data-pkg="2kxu — Full Vĩnh Viễn">
-          <div class="p-name">2kxu</div>
-          <div class="p-note">Vĩnh viễn • Không giới hạn</div>
-          <span class="p-tag">Hoa hồng 10%</span>
-        </div>
-      </div>
-
-      <div class="promo-banner">
-        🎁 <strong>Ưu đãi giới thiệu:</strong> Anh em giới thiệu khách mới nhận ngay <strong>10% hoa hồng</strong> (áp dụng cho gói <strong>2kxu — Full Vĩnh Viễn</strong>).
-      </div>
-
-      <div class="order-box">
-        <div class="field">
-          <label>Chọn gói KEY</label>
-          <select id="pkgSel">
-            <option value="Test 3 Ngày (Miễn phí)">Test 3 Ngày (Miễn phí)</option>
-            <option value="30xu — 1 Acc / Tháng">30xu — 1 Acc / Tháng</option>
-            <option value="100xu — Full 1 Tuần">100xu — Full 1 Tuần</option>
-            <option value="2kxu — Full Vĩnh Viễn" selected>2kxu — Full Vĩnh Viễn (HH 10%)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Mã máy (copy trong tab KEY)</label>
-          <input id="hwidInp" type="text" placeholder="VD: 0FA4-2AE2-29B7-C95E" />
-        </div>
-        <div class="field">
-          <label>SĐT / Zalo của bạn</label>
-          <input id="phoneInp" type="text" placeholder="VD: 09xx xxx xxx" />
-        </div>
-        <div class="field">
-          <label>Người giới thiệu (nếu có)</label>
-          <input id="refInp" type="text" placeholder="SĐT người giới thiệu" />
-        </div>
-        <button class="btn-order" type="button" id="copyOrderBtn">💳 Hiện QR Thanh Toán / Gửi Zalo</button>
-        <div class="order-out" id="orderOut"></div>
-      </div>
-      -->
-    </div>
-
-    <div class="section">
-      <h2>⚡ Tính năng nổi bật</h2>
       <div class="cards">
         <div class="card">
-          <h3>🎯 Săn Boss Tọa Độ</h3>
-          <p>Tách từng tọa độ Boss riêng lẻ, ghim map tự bay lại khi relog, tự áp sát &amp; KS Boss PK.</p>
+          <h3>🎯 Săn Boss &amp; Train Bãi</h3>
+          <p>Săn nhiều map theo tọa độ, tự đảo kênh, né người, dùng Con dấu &amp; giữ bãi ổn định.</p>
         </div>
         <div class="card">
-          <h3>⚔️ Full Hoạt Động</h3>
-          <p>Blood Castle, Devil Square, Boss Mê Cung, Boss Guild, Rồng Tấn Công, 3v3 Liên SV, Công Thành Chiến, Cry Wolf.</p>
+          <h3>⚔️ 28 Hoạt Động &amp; NV</h3>
+          <p>Blood, Devil, Chaos Castle, Boss Mê Cung/Guild, Rồng, 3v3, CTC, NV Dũng Sĩ &amp; Chính/Phụ.</p>
         </div>
         <div class="card">
-          <h3>📜 Nhiệm Vụ &amp; Dũng Sĩ</h3>
-          <p>Tự chạy NV Chính/Phụ, nhận thưởng hoàn thành, lọc Boss Dũng Sĩ theo map hiện tại.</p>
+          <h3>🛡️ Auto PK · Buff Elf</h3>
+          <p>Hit &amp; Run, chạy máu %, hỗ trợ đội, Kéo xe &amp; Elf tự buff lại khi hết buff.</p>
         </div>
         <div class="card">
-          <h3>🛒 Chợ, Rã Đồ &amp; PT</h3>
-          <p>Chỉnh giá Chợ nhanh từng dòng, Đấu Giá, rã đồ theo dòng, lọc chọn tên PT &amp; đổi IP giả lập.</p>
+          <h3>🛒 Chợ, Rã Đồ &amp; Dàn PC</h3>
+          <p>Treo bán/mua Chợ, Đấu giá, Thu hồi đồ giữ đồ Class &amp; Đồng bộ dàn giả lập PC.</p>
         </div>
       </div>
     </div>
 
     <div class="section">
-      <h2>📖 Hướng dẫn cài nhanh</h2>
+      <div class="sec-head">
+        <h2>📖 Cài Đặt &amp; Cập Nhật (Chỉ 1 Lần)</h2>
+      </div>
       <div class="guide">
-        <ol>
-          <li><strong>Trên điện thoại Android:</strong> Tải file <code>MULucDia_PKAuto.apk</code> ở nút màu xanh lá, mở file để cài đặt (cho phép <em>Cài ứng dụng không rõ nguồn gốc</em> nếu máy hỏi). Vào game mở tab <strong>KEY</strong> bấm <strong>Copy Mã Máy</strong> gửi Zalo để kích hoạt.</li>
-          <li><strong>Trên iPhone / iPad (iOS):</strong> Tải file <code>PKAuto_iOS.ipa</code> rồi cài bằng <strong>Sideloadly / AltStore</strong> (dùng Apple ID thường trên máy tính) hoặc ký bằng <strong>ESign / TrollStore</strong> trên điện thoại.</li>
-          <li><strong>Trên giả lập LDPlayer (PC):</strong> Tải <code>PKAuto_APK.zip</code>, giải nén rồi mở <code>PKAuto_APK.exe</code> (nếu Windows Defender cảnh báo, chọn <em>More info -&gt; Run anyway</em> hoặc thêm ngoại lệ thư mục).</li>
-          <li><strong>Cập nhật bản mới:</strong> Điện thoại tự tải bản mới ngay trong game (tab <strong>KEY -&gt; Kiểm Tra</strong>); giả lập bấm nút <strong>🚀 Cập Nhật</strong> trên tool.</li>
-        </ol>
+        <ul>
+          <li><strong>Android:</strong> Tải &amp; cài trực tiếp <code>MULucDia_PKAuto.apk</code> là chạy luôn (không cần tải tool PC).</li>
+          <li><strong>iOS:</strong> Tải <code>PKAuto_iOS.ipa</code> rồi cài qua <strong>Sideloadly / AltStore / ESign / TrollStore</strong>.</li>
+          <li><strong>Máy tính (nhiều giả lập):</strong> Tải <code>PKAuto_Setup.zip</code> → mở <code>PKAuto_Setup.exe</code> cài 1 lần, quản lý LDPlayer / BlueStacks / Nox / MEmu / MuMu.</li>
+          <li><strong>Tự động cập nhật:</strong> Điện thoại tự kéo bản OTA mới khi mở game (hoặc kiểm tra tại Tab <strong>Hướng Dẫn</strong>); PC bấm <strong>↓ Update Tool</strong>.</li>
+        </ul>
       </div>
     </div>
 
     <footer>
-      PKAuto • MU Lục Địa VNG • Link tải luôn tự trỏ về bản phát hành mới nhất
+      PKAuto • MU Lục Địa VNG • Link tải luôn trỏ về bản mới nhất
     </footer>
   </div>
+
+  <div class="lightbox" id="lb">
+    <div class="lightbox-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-cap" id="lbCap"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var PKGS = {
-        'Test 3 Ngày (Miễn phí)': { code: 'TEST', price: 0 },
-        '30xu — 1 Acc / Tháng': { code: '1A', price: 30000 },
-        '100xu — Full 1 Tuần': { code: '1T', price: 100000 },
-        '2kxu — Full Vĩnh Viễn': { code: 'VV', price: 2000000 }
-      };
-      var cards = document.querySelectorAll('.p-card');
-      var sel = document.getElementById('pkgSel');
-      var out = document.getElementById('orderOut');
-
-      function renderOrder(openZalo) {
-        var pkg = sel.value;
-        var info = PKGS[pkg] || { code: '1T', price: 200000 };
-        var hwRaw = (document.getElementById('hwidInp').value || '').trim().toUpperCase();
-        var hwClean = hwRaw.replace(/[^A-Z0-9]/g, '');
-        var ph = (document.getElementById('phoneInp').value || '').trim();
-        var rf = (document.getElementById('refInp').value || '').trim();
-        var note = 'PKA ' + (hwClean || 'CHUANHAP') + ' ' + info.code + (rf ? (' REF ' + rf.replace(/\s+/g, '')) : '');
-        out.style.display = 'block';
-        if (info.price <= 0) {
-          var msg = 'Xin KEY Test 3 Ngày PKAuto\n- Mã máy: ' + (hwRaw || '(chưa nhập)') + '\n- SĐT: ' + (ph || '(chưa nhập)');
-          out.innerHTML = '<div>Gửi tin nhắn Zalo sau để nhận KEY Test 3 ngày miễn phí:</div><div style="margin-top:6px;color:#fbbf24">' +
-            msg.replace(/\n/g, ' | ') + '</div>';
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {});
-          if (openZalo) window.open('https://zalo.me/0969455221', '_blank', 'noopener');
-          return;
-        }
-        var qrUrl = 'https://img.vietqr.io/image/MB-0969455221-compact2.png?amount=' +
-          info.price + '&addInfo=' + encodeURIComponent(note) + '&accountName=' + encodeURIComponent('LE PHUONG NAM');
-        out.innerHTML =
-          '<div class="qr-wrap">' +
-            '<img src="' + qrUrl + '" alt="VietQR MBBank" />' +
-            '<div class="qr-info">' +
-              '<div>Ngân hàng: <strong>MBBank (Quân Đội)</strong></div>' +
-              '<div>Số tài khoản: <strong>0969455221</strong></div>' +
-              '<div>Chủ tài khoản: <strong>LE PHUONG NAM</strong></div>' +
-              '<div>Gói: <strong>' + pkg + '</strong></div>' +
-              '<div>Nội dung CK: <strong>' + note + '</strong></div>' +
-              '<div style="color:#94a3b8;font-size:12px;margin-top:4px;">Quét bằng MoMo hoặc app Ngân hàng bất kỳ. Giữ nguyên nội dung CK để hệ thống tự duyệt trong 5 giây.</div>' +
-              '<div style="margin-top:8px;"><button type="button" id="chkPayBtn" style="padding:7px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;">🔄 Kiểm tra đã nhận KEY chưa</button> <span id="chkPayMsg" style="margin-left:8px;font-size:12.5px;color:#fbbf24;"></span></div>' +
-            '</div>' +
-          '</div>';
-        var chkBtn = document.getElementById('chkPayBtn');
-        if (chkBtn) {
-          chkBtn.onclick = function () {
-            var msgEl = document.getElementById('chkPayMsg');
-            if (!hwClean || hwClean.length !== 16) { msgEl.textContent = 'Vui lòng nhập đủ Mã máy 16 ký tự ở trên.'; return; }
-            msgEl.textContent = 'Đang kiểm tra...';
-            fetch('https://pkauto-key.namlevnqs.workers.dev/check?hwid=' + encodeURIComponent(hwClean))
-              .then(function (r) { return r.json(); })
-              .then(function (d) {
-                if (d && d.found && d.token) {
-                  msgEl.style.color = '#4ade80';
-                  msgEl.innerHTML = '✅ Đã cấp KEY! Vào game bấm <strong>Kích hoạt</strong> (hoặc copy: <code>' + d.token.slice(0, 28) + '...</code>)';
-                  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.token).catch(function () {});
-                } else {
-                  msgEl.style.color = '#fbbf24';
-                  msgEl.textContent = 'Chưa thấy giao dịch mới — chuyển xong đợi ~5 giây rồi bấm lại nhé.';
-                }
-              })
-              .catch(function () { msgEl.textContent = 'Không kết nối được server kiểm tra.'; });
-          };
-        }
-      }
-
-      cards.forEach(function (c) {
-        c.addEventListener('click', function () {
-          cards.forEach(function (x) { x.classList.remove('active'); });
-          c.classList.add('active');
-          sel.value = c.getAttribute('data-pkg');
-          renderOrder(false);
+      var lb = document.getElementById('lb');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      document.querySelectorAll('.preview-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var img = card.querySelector('img');
+          if (!img) return;
+          lbImg.src = img.getAttribute('src');
+          lbImg.alt = img.getAttribute('alt') || '';
+          lbCap.textContent = card.getAttribute('data-cap') || '';
+          lb.classList.add('open');
         });
       });
-      sel.addEventListener('change', function () { renderOrder(false); });
-      document.getElementById('copyOrderBtn').addEventListener('click', function () { renderOrder(true); });
+      lb.addEventListener('click', function () { lb.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') lb.classList.remove('open');
+      });
     })();
   </script>
 </body>
