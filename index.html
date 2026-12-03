@@ -70,17 +70,42 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 15px 16px;
+      padding: 15px 14px 13px;
+      min-height: 112px;
+      gap: 4px;
       border-radius: 13px;
       text-decoration: none;
       color: #fff;
       font-weight: 700;
+      text-align: center;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
-    .btn .title { font-size: 15.5px; }
-    .btn .desc { font-size: 12px; font-weight: 500; opacity: 0.92; margin-top: 3px; }
+    .btn .title { font-size: 15.5px; line-height: 1.3; }
+    .btn .desc { font-size: 12px; font-weight: 500; opacity: 0.92; line-height: 1.35; }
+    .btn .ver-tag {
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      letter-spacing: 0.1px;
+    }
+    .ota-note {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .ota-note strong { color: #38bdf8; }
     .btn-apk { background: linear-gradient(135deg, #16a34a, #15803d); }
     .btn-ios { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .btn-pc  { background: linear-gradient(135deg, #0284c7, #0369a1); }
@@ -240,16 +265,21 @@
         <a class="btn btn-apk" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">
           <span class="title">📱 Tải Bản Android (.APK)</span>
           <span class="desc">Cài trực tiếp trên ĐT • Có sẵn Menu nổi</span>
+          <span class="ver-tag" id="ver_apk">Cập nhật: 03/12 17:12</span>
         </a>
         <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
           <span class="title">🍎 Tải Bản iPhone / iPad (.IPA)</span>
           <span class="desc">Cài qua Sideloadly / AltStore / ESign / TrollStore</span>
+          <span class="ver-tag" id="ver_ipa">Cập nhật: 03/12 17:12</span>
         </a>
         <a class="btn btn-pc" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_Setup.zip">
           <span class="title">💻 Tải Tool Giả Lập PC (.ZIP)</span>
           <span class="desc">Quản lý nhiều giả lập • Đồng bộ cấu hình</span>
+          <span class="ver-tag" id="ver_pc">Cập nhật: 03/12 17:04</span>
         </a>
       </div>
+
+      <div class="ota-note" id="ver_ota">🔄 Bản vá Auto trong game (OTA mới nhất): <strong>2026.12.03.1649</strong> • Tự cập nhật khi mở game</div>
 
       <div class="zalo-bar">
         <a class="btn-zalo grp" href="https://zalo.me/g/oxcmvwlh5rzxnofv7udc" target="_blank" rel="noopener">
@@ -367,6 +397,46 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') lb.classList.remove('open');
       });
+
+      function fmtVnTime(iso) {
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          var p = function (n) { return (n < 10 ? '0' : '') + n; };
+          var vn = new Date(d.getTime() + 7 * 3600 * 1000);
+          return p(vn.getUTCDate()) + '/' + p(vn.getUTCMonth() + 1) + ' ' + p(vn.getUTCHours()) + ':' + p(vn.getUTCMinutes());
+        } catch (_) { return ''; }
+      }
+      fetch('https://api.github.com/repos/namlevnqs-ai/pkauto/releases/tags/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !Array.isArray(rel.assets)) return;
+          var byName = {};
+          rel.assets.forEach(function (a) { byName[a.name] = a; });
+          var setVer = function (id, names) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var best = 0, bestIso = '';
+            names.forEach(function (nm) {
+              var a = byName[nm];
+              if (a && a.updated_at) {
+                var t = Date.parse(a.updated_at) || 0;
+                if (t > best) { best = t; bestIso = a.updated_at; }
+              }
+            });
+            var txt = bestIso ? fmtVnTime(bestIso) : '';
+            if (txt) el.textContent = 'Cập nhật: ' + txt;
+          };
+          setVer('ver_apk', ['MULucDia_PKAuto.apk']);
+          setVer('ver_ipa', ['PKAuto_iOS.ipa']);
+          setVer('ver_pc', ['PKAuto_APK.zip', 'PKAuto_APK.exe', 'PKAuto_Setup.zip']);
+          var otaEl = document.getElementById('ver_ota');
+          var otaAsset = byName['apk_bridge.lua'];
+          if (otaEl && otaAsset && otaAsset.updated_at) {
+            var ot = fmtVnTime(otaAsset.updated_at);
+            if (ot) otaEl.innerHTML = '🔄 Bản vá Auto trong game (OTA mới nhất): <strong>' + ot + '</strong> • Tự cập nhật khi mở game';
+          }
+        }).catch(function () {});
     })();
   </script>
 </body>
