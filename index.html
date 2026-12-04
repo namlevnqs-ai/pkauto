@@ -109,6 +109,19 @@
     .btn-apk { background: linear-gradient(135deg, #16a34a, #15803d); }
     .btn-ios { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .btn-pc  { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .apk-downloads { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .apk-downloads > .btn { width: 100%; }
+    .apk-fallback {
+      align-self: center;
+      color: #bbf7d0;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 3px 8px;
+    }
+    .apk-fallback:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; border-radius: 4px; }
+    .apk-fallback-note { color: var(--muted); font-size: 11px; text-align: center; }
 
     .zalo-bar {
       margin-top: 16px;
@@ -262,11 +275,15 @@
       </p>
 
       <div class="dl-grid">
-        <a class="btn btn-apk" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">
-          <span class="title">📱 Tải Bản Android (.APK)</span>
-          <span class="desc">Cài trực tiếp trên ĐT • Có sẵn Menu nổi</span>
-          <span class="ver-tag" id="ver_apk">Cập nhật: 03/12 17:12</span>
-        </a>
+        <div class="apk-downloads">
+          <a class="btn btn-apk" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">
+            <span class="title">📱 Tải Bản Android (.APK)</span>
+            <span class="desc">Cài trực tiếp trên ĐT • Có sẵn Menu nổi</span>
+            <span class="ver-tag" id="ver_apk">Cập nhật: 03/12 17:12</span>
+          </a>
+          <a class="apk-fallback" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">Tải lỗi? Thử link dự phòng qua Worker</a>
+          <span class="apk-fallback-note">Cùng file APK, không cần giải nén.</span>
+        </div>
         <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
           <span class="title">🍎 Tải Bản iPhone / iPad (.IPA)</span>
           <span class="desc">Cài qua Sideloadly / AltStore / ESign / TrollStore</span>
