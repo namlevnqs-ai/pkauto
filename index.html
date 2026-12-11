@@ -510,6 +510,68 @@
       margin-top: 12px; padding: 10px 13px; border-radius: 10px; font-size: 12.8px; line-height: 1.5;
       background: rgba(245,158,11,0.12); border: 1px solid rgba(251,191,36,0.38); color: #fef3c7;
     }
+
+    /* Main 2-Tab Switcher: Video Hướng Dẫn (Tab 1) & Hướng Dẫn Tương Tác (Tab 2) */
+    .pka-main-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .pka-main-tabs { grid-template-columns: 1fr; } }
+    .pka-main-tab {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; border-radius: 13px; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: 0.1px;
+      background: linear-gradient(180deg, #13203b 0%, #0d1629 100%);
+      border: 1.5px solid rgba(100,145,210,0.42); color: #cbd5e1;
+      transition: transform 0.14s ease, border-color 0.16s ease, filter 0.16s ease;
+    }
+    .pka-main-tab:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .pka-main-tab.active {
+      background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 100%);
+      border-color: #7dd3fc; color: #fff;
+      box-shadow: 0 6px 20px rgba(37,99,235,0.42);
+    }
+    .pka-main-tab .pka-tab-tag {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(15,23,42,0.45); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .pka-pane { display: none; animation: pkaFadeSlide 0.18s ease-out; }
+    .pka-pane.active { display: block; }
+
+    /* Video Tab Card */
+    .pka-video-card {
+      background: linear-gradient(180deg, rgba(13,22,41,0.97) 0%, rgba(9,15,30,0.99) 100%);
+      border: 1.5px solid rgba(71,128,212,0.42); border-radius: 16px; padding: 14px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.52);
+    }
+    .pka-video-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, #132347 0%, #060b16 100%);
+      border-radius: 12px; overflow: hidden; border: 1px solid rgba(96,165,250,0.32);
+    }
+    .pka-video-wrap video {
+      width: 100%; height: 100%; display: block; object-fit: contain; background: #000;
+    }
+    .pka-chapters {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px;
+    }
+    .pka-chap-lbl { font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-right: 2px; }
+    .pka-chap-btn {
+      padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(30,41,59,0.85); color: #e2e8f0; border: 1px solid rgba(96,165,250,0.35);
+      transition: all 0.14s ease;
+    }
+    .pka-chap-btn:hover { background: rgba(14,165,233,0.22); border-color: #38bdf8; color: #fff; }
+    .pka-chap-btn span { color: #fcd34d; margin-right: 4px; font-variant-numeric: tabular-nums; }
+    .pka-video-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(71,85,105,0.42);
+      font-size: 12.8px; color: #cbd5e1;
+    }
+    .pka-switch-guide-btn {
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.48);
+    }
+    .pka-switch-guide-btn:hover { background: rgba(16,185,129,0.3); color: #fff; }
   </style>
 </head>
 <body>
@@ -555,10 +617,44 @@
 
     <div class="section" id="huong-dan-tuong-tac">
       <div class="sec-head">
-        <h2>🎮 Giao Diện &amp; Hướng Dẫn Tương Tác Trực Tiếp</h2>
-        <span>Bấm trực tiếp vào từng nút như trong game — bấm ‹ Quay lại hoặc phím Esc để về menu chính</span>
+        <h2>🎬 Video &amp; Hướng Dẫn Sử Dụng PKAuto</h2>
+        <span>Xem nhanh video lồng tiếng chi tiết hoặc bấm sang tab Hướng Dẫn Tương Tác để thử từng nút</span>
       </div>
 
+      <div class="pka-main-tabs" role="tablist">
+        <button id="pkaMainTabVideo" type="button" class="pka-main-tab active" role="tab" aria-selected="true">
+          🎬 Video Hướng Dẫn <span class="pka-tab-tag">02:25 • Có lồng tiếng</span>
+        </button>
+        <button id="pkaMainTabGuide" type="button" class="pka-main-tab" role="tab" aria-selected="false">
+          🎮 Hướng Dẫn Tương Tác <span class="pka-tab-tag">Bấm từng nút</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: VIDEO HƯỚNG DẪN (HIỆN TRƯỚC MẶC ĐỊNH) -->
+      <div id="pkaPaneVideo" class="pka-pane active">
+        <div class="pka-video-card">
+          <div class="pka-video-wrap">
+            <video id="pkaVideoPlayer" controls playsinline preload="metadata" src="huong_dan.mp4">
+              Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+          </div>
+          <div class="pka-chapters">
+            <span class="pka-chap-lbl">Chuyển nhanh:</span>
+            <button type="button" class="pka-chap-btn" data-seek="0"><span>00:00</span>Săn Boss &amp; PT chia nhóm</button>
+            <button type="button" class="pka-chap-btn" data-seek="26"><span>00:26</span>Train · Kéo Xe · Elf · Skill PK</button>
+            <button type="button" class="pka-chap-btn" data-seek="60"><span>01:00</span>28 Hoạt Động Tự Động</button>
+            <button type="button" class="pka-chap-btn" data-seek="88"><span>01:28</span>Tiện Ích · Chợ · Gom Coin</button>
+            <button type="button" class="pka-chap-btn" data-seek="120"><span>02:00</span>Treo Đêm Siêu Nhẹ</button>
+          </div>
+          <div class="pka-video-foot">
+            <span>💡 Muốn xem kỹ từng ô tích trên giao diện như trong game?</span>
+            <button id="pkaJumpToGuide" type="button" class="pka-switch-guide-btn">Mở Tab Hướng Dẫn Tương Tác →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: HƯỚNG DẪN TƯƠNG TÁC -->
+      <div id="pkaPaneGuide" class="pka-pane">
       <div class="pka-controls">
         <div class="pka-top-row">
           <div class="pka-presets">
@@ -695,6 +791,7 @@
             <button type="button" data-id="cap_nhat_auto" class="pka-b pka-pill pka-pill-grn">Cập nhật Auto</button>
           </div>
         </div>
+      </div>
       </div>
     </div>
     </div>
@@ -1713,7 +1810,42 @@
         selectedId = id;
         if (ACTIVITIES.some(function (a) { return a.id === id; }) && activeTab !== 'act') {
           activeTab = 'act';
-          renderTabGrid();
+          const mainTabVideo = document.getElementById('pkaMainTabVideo');
+      const mainTabGuide = document.getElementById('pkaMainTabGuide');
+      const paneVideo = document.getElementById('pkaPaneVideo');
+      const paneGuide = document.getElementById('pkaPaneGuide');
+      const videoPlayer = document.getElementById('pkaVideoPlayer');
+      const jumpToGuide = document.getElementById('pkaJumpToGuide');
+
+      function setMainTab(tab) {
+        const isVideo = (tab === 'video');
+        mainTabVideo.classList.toggle('active', isVideo);
+        mainTabGuide.classList.toggle('active', !isVideo);
+        mainTabVideo.setAttribute('aria-selected', isVideo ? 'true' : 'false');
+        mainTabGuide.setAttribute('aria-selected', !isVideo ? 'true' : 'false');
+        paneVideo.classList.toggle('active', isVideo);
+        paneGuide.classList.toggle('active', !isVideo);
+        if (!isVideo && videoPlayer && !videoPlayer.paused) {
+          try { videoPlayer.pause(); } catch (_) {}
+        }
+      }
+      mainTabVideo.addEventListener('click', function () { setMainTab('video'); });
+      mainTabGuide.addEventListener('click', function () { setMainTab('guide'); });
+      if (jumpToGuide) {
+        jumpToGuide.addEventListener('click', function () { setMainTab('guide'); });
+      }
+      document.querySelectorAll('.pka-chap-btn[data-seek]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!videoPlayer) return;
+          const sec = Number(b.getAttribute('data-seek')) || 0;
+          try {
+            videoPlayer.currentTime = sec;
+            videoPlayer.play();
+          } catch (_) {}
+        });
+      });
+
+      renderTabGrid();
         } else if (UTILITIES.some(function (u) { return u.id === id; }) && activeTab !== 'util') {
           activeTab = 'util';
           renderTabGrid();
