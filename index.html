@@ -417,16 +417,44 @@
       padding-top: 9px; margin-top: 10px; border-top: 1px solid rgba(71,85,105,0.5);
     }
 
-    /* Multi-column Detail Box */
-    .pka-detail {
-      margin-top: 14px; background: linear-gradient(180deg, rgba(15,24,45,0.96) 0%, rgba(10,16,32,0.98) 100%);
-      border: 1.5px solid rgba(96,165,250,0.34); border-radius: 16px; padding: 16px;
+    /* In-Game Sub-View Drill-Down (giống giao diện Auto trên game) */
+    .pka-subview {
+      display: none;
+      min-height: 410px;
+      padding: 6px 2px 4px;
+      animation: pkaFadeSlide 0.16s ease-out;
     }
-    .pka-detail-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(71,85,105,0.45);
+    .pka-subview.open { display: block; }
+    .pka-body.hidden { display: none; }
+    @keyframes pkaFadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .pka-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .pka-sub-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 11px; margin-bottom: 12px; border-bottom: 1px solid rgba(71,85,105,0.5);
+    }
+    .pka-sub-left {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0;
+    }
+    .pka-back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 15px 6px 12px; border-radius: 999px; cursor: pointer;
+      background: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
+      border: 1.5px solid #fda4af; color: #fff;
+      font-size: 13.5px; font-weight: 800; letter-spacing: 0.1px;
+      box-shadow: 0 3px 10px rgba(225,29,72,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.13s ease, filter 0.14s ease;
+    }
+    .pka-back-btn:hover { filter: brightness(1.12); transform: translateX(-1px); }
+    .pka-back-btn:active { transform: translateX(0); }
+    .pka-back-chevron { font-size: 17px; line-height: 1; font-weight: 900; }
+
+    .pka-detail-title {
+      font-size: 17px; font-weight: 800; color: #fde68a; line-height: 1.25;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+    .pka-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
     .pka-badge {
       font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
       background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4);
@@ -436,10 +464,9 @@
       background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(251,191,36,0.45);
     }
     .pka-ver-badge.show { display: inline-block; }
-    .pka-detail-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .pka-detail-sum { font-size: 13.2px; color: #cbd5e1; max-width: 720px; }
+    .pka-detail-sum { font-size: 13.2px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.55; }
     .pka-sub-btn {
-      display: none; padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: none; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
       background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.5);
     }
     .pka-sub-btn.show { display: inline-block; }
@@ -528,8 +555,8 @@
 
     <div class="section" id="huong-dan-tuong-tac">
       <div class="sec-head">
-        <h2>🎮 Giao Diện &amp; Hướng Dẫn Tương Tác Trực Tiếp (Bản V49)</h2>
-        <span>Bấm trực tiếp vào từng nút trên menu để xem chi tiết từng ô tích &amp; mẹo cài đặt</span>
+        <h2>🎮 Giao Diện &amp; Hướng Dẫn Tương Tác Trực Tiếp</h2>
+        <span>Bấm trực tiếp vào từng nút như trong game — bấm ‹ Quay lại hoặc phím Esc để về menu chính</span>
       </div>
 
       <div class="pka-controls">
@@ -567,7 +594,7 @@
           </div>
         </div>
 
-        <div class="pka-body">
+        <div class="pka-body" id="pkaMainView">
           <div class="pka-left">
             <div class="pka-row-pair">
               <button type="button" data-id="san_boss" class="pka-b pka-ctrl pka-on"><span>Săn Boss</span><span class="pka-tgl pka-tgl-on"></span></button>
@@ -610,6 +637,53 @@
           </div>
         </div>
 
+        <div class="pka-subview" id="pkaSubView">
+          <div class="pka-sub-head">
+            <div class="pka-sub-left">
+              <button id="pkaBackBtn" type="button" class="pka-back-btn">
+                <span class="pka-back-chevron">‹</span>
+                <span>Quay lại</span>
+              </button>
+              <div id="pkaTitle" class="pka-detail-title"></div>
+            </div>
+            <button id="pkaSubToggle" type="button" class="pka-sub-btn">👁 Xem mô phỏng bảng ⚙ Săn Boss</button>
+          </div>
+
+          <div class="pka-badges">
+            <span id="pkaBadge" class="pka-badge">Chiến đấu chính</span>
+            <span id="pkaVerBadge" class="pka-ver-badge"></span>
+          </div>
+          <div id="pkaSummary" class="pka-detail-sum"></div>
+
+          <div id="pkaSubBox" class="pka-sub-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#fde68a;">
+              <span>MÔ PHỎNG BẢNG ⚙ SĂN BOSS (Bấm từng khu vực để làm nổi bật cột giải thích bên dưới)</span>
+              <button id="pkaSubClose" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px;">Ẩn</button>
+            </div>
+            <div class="pka-sub-grid">
+              <button type="button" data-focus-col="0" class="pka-hotspot">
+                <div style="font-weight:700;color:#7dd3fc;margin-bottom:5px;">🗺️ BẢN ĐỒ (Tích nhiều map)</div>
+                <div><span class="pka-hs-tag">☐ Lãnh Địa VIP ›</span> <span class="pka-hs-tag">☐ Thánh Vực ›</span> <span class="pka-hs-tag pka-hs-gld">☑ Raklion 1</span> <span class="pka-hs-tag">☐ Kanturu 1/2</span></div>
+              </button>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <button type="button" data-focus-col="1" class="pka-hotspot">
+                  <div style="font-weight:700;color:#fcd34d;margin-bottom:4px;">👹 Ưu tiên Boss: [Hồn] → [NT] → [HK]</div>
+                  <div><span class="pka-hs-tag pka-hs-gld">☑ [Hồn] Hồn Selupan</span> <span class="pka-hs-tag pka-hs-gld">☑ [NT] Ghost Aragog</span> <span class="pka-hs-tag pka-hs-gld">☑ [HK] Giant Mammoth</span></div>
+                </button>
+                <button type="button" data-focus-col="2" class="pka-hotspot">
+                  <span class="pka-hs-tag pka-hs-gld">☑ Kênh: 1,2,3</span> <span class="pka-hs-tag" style="background:#0369a1;color:#fff;">All</span> <span class="pka-hs-tag pka-hs-gld">1</span> <span class="pka-hs-tag pka-hs-gld">2</span> <span class="pka-hs-tag pka-hs-gld">3</span> <span class="pka-hs-tag">4..9</span>
+                </button>
+                <button type="button" data-focus-col="3" class="pka-hotspot">
+                  <span class="pka-hs-tag pka-hs-grn">☑ PT chia nhóm › (Mới V49)</span> <span class="pka-hs-tag">☐ Dịch chuyển nhanh</span> <span class="pka-hs-tag">⚙</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pkaCols" class="pka-cols pka-cols-4"></div>
+          <div id="pkaTip" class="pka-tip"></div>
+        </div>
+
         <div class="pka-foot">
           <div class="pka-bar-grp">
             <button type="button" data-id="tai_khoan_sv" class="pka-b pka-pill">👤 Tài khoản • SV 412</button>
@@ -622,74 +696,9 @@
           </div>
         </div>
       </div>
-
-      <div class="pka-detail" id="pkaDetail">
-        <div class="pka-detail-head">
-          <div>
-            <div class="pka-badges">
-              <span id="pkaBadge" class="pka-badge">Chiến đấu chính</span>
-              <span id="pkaVerBadge" class="pka-ver-badge"></span>
-            </div>
-            <div id="pkaTitle" class="pka-detail-title"></div>
-            <div id="pkaSummary" class="pka-detail-sum"></div>
-          </div>
-          <button id="pkaSubToggle" type="button" class="pka-sub-btn">👁 Xem mô phỏng bảng ⚙ Săn Boss</button>
-        </div>
-
-        <div id="pkaSubBox" class="pka-sub-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#fde68a;">
-            <span>MÔ PHỎNG BẢNG ⚙ SĂN BOSS (Bấm từng khu vực để làm nổi bật cột giải thích bên dưới)</span>
-            <button id="pkaSubClose" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px;">Ẩn</button>
-          </div>
-          <div class="pka-sub-grid">
-            <button type="button" data-focus-col="0" class="pka-hotspot">
-              <div style="font-weight:700;color:#7dd3fc;margin-bottom:5px;">🗺️ BẢN ĐỒ (Tích nhiều map)</div>
-              <div><span class="pka-hs-tag">☐ Lãnh Địa VIP ›</span> <span class="pka-hs-tag">☐ Thánh Vực ›</span> <span class="pka-hs-tag pka-hs-gld">☑ Raklion 1</span> <span class="pka-hs-tag">☐ Kanturu 1/2</span></div>
-            </button>
-            <div style="display:flex;flex-direction:column;gap:7px;">
-              <button type="button" data-focus-col="1" class="pka-hotspot">
-                <div style="font-weight:700;color:#fcd34d;margin-bottom:4px;">👹 Ưu tiên Boss: [Hồn] → [NT] → [HK]</div>
-                <div><span class="pka-hs-tag pka-hs-gld">☑ [Hồn] Hồn Selupan</span> <span class="pka-hs-tag pka-hs-gld">☑ [NT] Ghost Aragog</span> <span class="pka-hs-tag pka-hs-gld">☑ [HK] Giant Mammoth</span></div>
-              </button>
-              <button type="button" data-focus-col="2" class="pka-hotspot">
-                <span class="pka-hs-tag pka-hs-gld">☑ Kênh: 1,2,3</span> <span class="pka-hs-tag" style="background:#0369a1;color:#fff;">All</span> <span class="pka-hs-tag pka-hs-gld">1</span> <span class="pka-hs-tag pka-hs-gld">2</span> <span class="pka-hs-tag pka-hs-gld">3</span> <span class="pka-hs-tag">4..9</span>
-              </button>
-              <button type="button" data-focus-col="3" class="pka-hotspot">
-                <span class="pka-hs-tag pka-hs-grn">☑ PT chia nhóm › (Mới V49)</span> <span class="pka-hs-tag">☐ Dịch chuyển nhanh</span> <span class="pka-hs-tag">⚙</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div id="pkaCols" class="pka-cols pka-cols-4"></div>
-        <div id="pkaTip" class="pka-tip"></div>
-      </div>
     </div>
     </div>
 
-    <div class="section">
-      <div class="sec-head">
-        <h2>⚡ Tính Năng Nổi Bật</h2>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>🎯 Săn Boss &amp; Train Bãi</h3>
-          <p>Săn nhiều map theo tọa độ, tự đảo kênh, PT chia nhóm 2 cột (V49), Phản Công kiểm tra chủ Boss 0ms &amp; giữ bãi ổn định.</p>
-        </div>
-        <div class="card">
-          <h3>⚔️ 28 Hoạt Động &amp; NV</h3>
-          <p>Blood, Devil, Chaos Castle, Boss Mê Cung/Guild, Rồng, 3v3, CTC, NV Dũng Sĩ &amp; Chính/Phụ.</p>
-        </div>
-        <div class="card">
-          <h3>🛡️ Auto PK · Buff Elf</h3>
-          <p>Hit &amp; Run, chạy máu %, hỗ trợ đội, Kéo xe &amp; Elf tự buff lại khi hết buff.</p>
-        </div>
-        <div class="card">
-          <h3>🛒 Chợ, Rã Đồ &amp; Dàn PC</h3>
-          <p>Treo bán/mua Chợ, Đấu giá, Thu hồi đồ giữ đồ Class &amp; Đồng bộ dàn giả lập PC.</p>
-        </div>
-      </div>
-    </div>
 
     <div class="section">
       <div class="sec-head">
@@ -1639,9 +1648,12 @@
     };
 
       let activeTab = 'act';
-      let selectedId = 'san_boss';
+      let selectedId = null;
       let activePreset = null;
 
+      const mainView = document.getElementById('pkaMainView');
+      const subView = document.getElementById('pkaSubView');
+      const backBtn = document.getElementById('pkaBackBtn');
       const tabAct = document.getElementById('pkaTabAct');
       const tabUtil = document.getElementById('pkaTabUtil');
       const tabGrid = document.getElementById('pkaTabGrid');
@@ -1663,9 +1675,9 @@
       function applyHighlights() {
         document.querySelectorAll('#huong-dan-tuong-tac [data-id]').forEach(function (el) {
           const id = el.getAttribute('data-id');
-          el.classList.toggle('pka-selected', id === selectedId);
+          el.classList.toggle('pka-selected', Boolean(selectedId && id === selectedId));
           const isHit = activePreset && PRESETS[activePreset].ids.includes(id);
-          el.classList.toggle('pka-preset-hit', Boolean(isHit && id !== selectedId));
+          el.classList.toggle('pka-preset-hit', Boolean(isHit));
         });
       }
 
@@ -1686,7 +1698,16 @@
         applyHighlights();
       }
 
-      function renderDetail(id, focusCol) {
+      function showMainMenu() {
+        selectedId = null;
+        subView.classList.remove('open');
+        mainView.classList.remove('hidden');
+        subBox.classList.remove('show');
+        subToggle.textContent = '👁 Xem mô phỏng bảng ⚙ Săn Boss';
+        applyHighlights();
+      }
+
+      function openSubView(id, focusCol) {
         const data = GUIDES[id];
         if (!data) return;
         selectedId = id;
@@ -1731,8 +1752,14 @@
         }).join('');
 
         tipEl.innerHTML = '💡 <strong>Mẹo nhanh:</strong> ' + data.tip;
+
+        mainView.classList.add('hidden');
+        subView.classList.remove('open');
+        void subView.offsetWidth;
+        subView.classList.add('open');
       }
 
+      backBtn.addEventListener('click', showMainMenu);
       tabAct.addEventListener('click', function () { activeTab = 'act'; renderTabGrid(); });
       tabUtil.addEventListener('click', function () { activeTab = 'util'; renderTabGrid(); });
 
@@ -1740,20 +1767,31 @@
         const btn = e.target.closest('[data-id]');
         if (btn) {
           const id = btn.getAttribute('data-id');
-          if (GUIDES[id]) {
-            renderDetail(id);
-            if (window.innerWidth < 860) {
-              document.getElementById('pkaDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (id === 'auto_hd_tab' || id === 'close_menu') {
+            if (subView.classList.contains('open')) {
+              showMainMenu();
+              return;
             }
+          }
+          if (GUIDES[id]) {
+            openSubView(id);
           }
           return;
         }
         const hs = e.target.closest('[data-focus-col]');
         if (hs) {
           const idx = Number(hs.getAttribute('data-focus-col'));
-          renderDetail('san_boss', idx);
+          openSubView('san_boss', idx);
+          subBox.classList.add('show');
+          subToggle.textContent = '🙈 Ẩn mô phỏng bảng ⚙ Săn Boss';
           const card = colsEl.querySelector('[data-col-idx="' + idx + '"]');
           if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && subView.classList.contains('open')) {
+          showMainMenu();
         }
       });
 
@@ -1772,9 +1810,9 @@
           activePreset = key;
           const p = PRESETS[key];
           activeTab = p.tab;
+          showMainMenu();
           renderTabGrid();
-          renderDetail(p.focus);
-          presetBanner.innerHTML = p.text;
+          presetBanner.innerHTML = p.text + ' — <em>Bấm vào từng nút sáng viền xanh để mở trang hướng dẫn chi tiết.</em>';
           presetBanner.classList.add('show');
           clearPresetBtn.classList.add('show');
         });
@@ -1816,7 +1854,7 @@
       searchDd.addEventListener('click', function (e) {
         const it = e.target.closest('[data-sid]');
         if (!it) return;
-        renderDetail(it.getAttribute('data-sid'));
+        openSubView(it.getAttribute('data-sid'));
         searchDd.classList.remove('show');
       });
       document.addEventListener('click', function (e) {
@@ -1824,7 +1862,6 @@
       });
 
       renderTabGrid();
-      renderDetail('san_boss');
     })();
   </script>
 </body>
