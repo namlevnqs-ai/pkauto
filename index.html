@@ -262,6 +262,227 @@
       font-size: 14px;
       font-weight: 600;
     }
+
+    /* === INTERACTIVE PKAUTO MENU & MULTI-COLUMN GUIDE === */
+    .pka-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .pka-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pka-search-wrap { position: relative; width: 100%; max-width: 320px; }
+    .pka-search-input {
+      width: 100%; padding: 8px 30px 8px 32px; border-radius: 10px;
+      background: #0b1324; border: 1px solid #2b3f63; color: #f1f5f9; font-size: 13px; outline: none;
+    }
+    .pka-search-input:focus { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,0.2); }
+    .pka-search-icon { position: absolute; left: 10px; top: 9px; width: 15px; height: 15px; color: #94a3b8; pointer-events: none; }
+    .pka-search-clear {
+      display: none; position: absolute; right: 8px; top: 5px; background: none; border: none;
+      color: #94a3b8; font-size: 14px; font-weight: 700; cursor: pointer; padding: 2px 5px;
+    }
+    .pka-search-clear.show { display: block; }
+    .pka-search-dd {
+      display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 6px;
+      background: #0d1629; border: 1px solid #334a70; border-radius: 11px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7); max-height: 260px; overflow-y: auto; z-index: 60;
+    }
+    .pka-search-dd.show { display: block; }
+    .pka-search-item {
+      width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid #1e2d48;
+      padding: 9px 12px; color: #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; align-items: flex-start;
+    }
+    .pka-search-item:hover { background: #172542; }
+    .pka-search-item:last-child { border-bottom: none; }
+    .pka-search-t { font-size: 12.5px; font-weight: 700; color: #fff; }
+    .pka-search-s { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .pka-search-b { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #14223d; border: 1px solid #2d456b; color: #7dd3fc; white-space: nowrap; }
+
+    .pka-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .pka-preset-lbl { font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .pka-preset-btn {
+      padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease; border: 1px solid transparent;
+    }
+    .pka-preset-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .pka-preset-boss { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(251,191,36,0.4); }
+    .pka-preset-daily { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(52,211,153,0.4); }
+    .pka-preset-afk { background: rgba(14,165,233,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .pka-preset-clear { display: none; background: #1e293b; color: #cbd5e1; border-color: #334155; }
+    .pka-preset-clear.show { display: inline-block; }
+    .pka-preset-banner {
+      display: none; padding: 10px 14px; border-radius: 11px; font-size: 12.8px; line-height: 1.5;
+      background: rgba(12,74,110,0.45); border: 1px solid rgba(56,189,248,0.42); color: #e0f2fe;
+    }
+    .pka-preset-banner.show { display: block; }
+
+    .pka-shell {
+      background: linear-gradient(180deg, rgba(13,22,41,0.97) 0%, rgba(9,15,30,0.99) 100%);
+      border: 1.5px solid rgba(71,128,212,0.38); border-radius: 16px; padding: 12px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.58), inset 0 1px 0 rgba(148,197,255,0.12);
+    }
+    .pka-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid rgba(71,85,105,0.5);
+    }
+    .pka-bar-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pka-b {
+      position: relative; cursor: pointer; user-select: none; font-family: inherit;
+      transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pka-b:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .pka-b.pka-selected {
+      outline: 2.5px solid #facc15 !important; outline-offset: 2px;
+      box-shadow: 0 0 16px rgba(250,204,21,0.55) !important; z-index: 5;
+    }
+    .pka-b.pka-preset-hit {
+      box-shadow: 0 0 0 2px #38bdf8, 0 0 15px rgba(56,189,248,0.58) !important;
+      animation: pkaPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pkaPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #38bdf8, 0 0 9px rgba(56,189,248,0.38); }
+      50% { box-shadow: 0 0 0 2.5px #7dd3fc, 0 0 18px rgba(56,189,248,0.8); }
+    }
+    .pka-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.45); background: #1e293b; color: #e2e8f0;
+    }
+    .pka-pill-sky { background: rgba(2,132,199,0.85); border-color: rgba(56,189,248,0.7); color: #e0f2fe; }
+    .pka-pill-grn { background: rgba(4,120,87,0.85); border-color: rgba(52,211,153,0.7); color: #d1fae5; }
+    .pka-pill-gld { background: rgba(217,119,6,0.35); border-color: rgba(251,191,36,0.75); color: #fde68a; }
+    .pka-pill-red { width: 26px; height: 26px; padding: 0; border-radius: 999px; background: #991b1b; border-color: #f87171; color: #fff; font-weight: 800; }
+
+    .pka-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 10px; }
+    @media (max-width: 820px) { .pka-body { grid-template-columns: 1fr; } }
+
+    .pka-left { display: flex; flex-direction: column; gap: 6px; }
+    .pka-row-pair { display: flex; align-items: center; gap: 6px; }
+    .pka-ctrl {
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-align: left;
+    }
+    .pka-on {
+      background: linear-gradient(180deg, rgba(21,101,52,0.9) 0%, rgba(15,76,42,0.95) 100%);
+      border: 1.5px solid #22c55e; color: #fff;
+    }
+    .pka-off {
+      background: linear-gradient(180deg, rgba(20,31,56,0.92) 0%, rgba(14,22,40,0.96) 100%);
+      border: 1.5px solid rgba(100,145,210,0.4); color: #e2e8f0;
+    }
+    .pka-gear {
+      width: 33px; height: 33px; border-radius: 999px; background: #16223b;
+      border: 1.5px solid rgba(56,189,248,0.5); color: #bae6fd; font-size: 14px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pka-tgl {
+      width: 32px; height: 17px; border-radius: 999px; position: relative; flex-shrink: 0;
+    }
+    .pka-tgl::after {
+      content: ''; position: absolute; top: 2px; width: 13px; height: 13px; border-radius: 999px; background: #fff;
+    }
+    .pka-tgl-on { background: #22c55e; }
+    .pka-tgl-on::after { left: 17px; }
+    .pka-tgl-off { background: #475569; }
+    .pka-tgl-off::after { left: 2px; }
+    .pka-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pka-red-btn {
+      padding: 7px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center;
+      background: linear-gradient(180deg, #be123c, #991b1b); border: 1.5px solid #fb7185; color: #fff;
+    }
+    .pka-blue-btn {
+      padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 700; text-align: center;
+      background: linear-gradient(180deg, #0ea5e9, #2563eb); border: 1.5px solid #7dd3fc; color: #fff;
+    }
+
+    .pka-right { display: flex; flex-direction: column; gap: 8px; }
+    .pka-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pka-tab-btn {
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1.5px solid rgba(100,116,139,0.55); background: #1e293b; color: #cbd5e1;
+    }
+    .pka-tab-btn.active {
+      background: linear-gradient(180deg, #0ea5e9, #2563eb); border-color: #7dd3fc; color: #fff;
+    }
+    .pka-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 560px) { .pka-grid { grid-template-columns: 1fr; } }
+    .pka-item {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 700; text-align: left;
+    }
+    .pka-chk {
+      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+    }
+    .pka-chk-on { background: #22c55e; border: 1px solid #bbf7d0; color: #fff; }
+    .pka-chk-off { background: #0f172a; border: 1px solid #64748b; color: transparent; }
+
+    .pka-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding-top: 9px; margin-top: 10px; border-top: 1px solid rgba(71,85,105,0.5);
+    }
+
+    /* Multi-column Detail Box */
+    .pka-detail {
+      margin-top: 14px; background: linear-gradient(180deg, rgba(15,24,45,0.96) 0%, rgba(10,16,32,0.98) 100%);
+      border: 1.5px solid rgba(96,165,250,0.34); border-radius: 16px; padding: 16px;
+    }
+    .pka-detail-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(71,85,105,0.45);
+    }
+    .pka-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .pka-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4);
+    }
+    .pka-ver-badge {
+      display: none; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(251,191,36,0.45);
+    }
+    .pka-ver-badge.show { display: inline-block; }
+    .pka-detail-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .pka-detail-sum { font-size: 13.2px; color: #cbd5e1; max-width: 720px; }
+    .pka-sub-btn {
+      display: none; padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.5);
+    }
+    .pka-sub-btn.show { display: inline-block; }
+    .pka-sub-btn:hover { background: rgba(245,158,11,0.28); }
+
+    .pka-sub-box {
+      display: none; margin-bottom: 13px; padding: 12px; border-radius: 12px;
+      background: #070d1c; border: 1px solid rgba(251,191,36,0.38);
+    }
+    .pka-sub-box.show { display: block; }
+    .pka-sub-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 8px; }
+    @media (max-width: 720px) { .pka-sub-grid { grid-template-columns: 1fr; } }
+    .pka-hotspot {
+      width: 100%; text-align: left; padding: 9px; border-radius: 9px; background: #0f172a;
+      border: 1px solid rgba(56,189,248,0.4); color: #e2e8f0; cursor: pointer; font-size: 11.5px;
+    }
+    .pka-hotspot:hover { border-color: #fbbf24; }
+    .pka-hs-tag { display: inline-block; padding: 3px 7px; border-radius: 6px; margin: 2px; background: #1e293b; border: 1px solid #334155; font-size: 11px; }
+    .pka-hs-gld { background: rgba(180,83,9,0.35); border-color: rgba(251,191,36,0.65); color: #fef3c7; }
+    .pka-hs-grn { background: rgba(6,95,70,0.45); border-color: rgba(52,211,153,0.65); color: #d1fae5; font-weight: 700; }
+
+    .pka-cols { display: grid; gap: 10px; }
+    .pka-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pka-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pka-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pka-cols-1 { grid-template-columns: 1fr; }
+    @media (max-width: 900px) { .pka-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .pka-cols-4, .pka-cols-3, .pka-cols-2 { grid-template-columns: 1fr; } }
+
+    .pka-card {
+      background: linear-gradient(180deg, rgba(19,31,56,0.92), rgba(13,22,41,0.96));
+      border: 1px solid rgba(96,165,250,0.24); border-radius: 12px; padding: 12px;
+    }
+    .pka-card.focused { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,0.35); }
+    .pka-card-h { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: #fde68a; margin-bottom: 8px; }
+    .pka-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #dbeafe; }
+    .pka-card li { display: flex; gap: 7px; align-items: flex-start; line-height: 1.48; }
+    .pka-dot { color: #34d399; font-weight: 800; }
+
+    .pka-tip {
+      margin-top: 12px; padding: 10px 13px; border-radius: 10px; font-size: 12.8px; line-height: 1.5;
+      background: rgba(245,158,11,0.12); border: 1px solid rgba(251,191,36,0.38); color: #fef3c7;
+    }
   </style>
 </head>
 <body>
@@ -305,27 +526,145 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="huong-dan-tuong-tac">
       <div class="sec-head">
-        <h2>📸 Điểm Nhấn Giao Diện Hiện Tại</h2>
-        <span>Bấm vào ảnh để phóng to xem chi tiết</span>
+        <h2>🎮 Giao Diện &amp; Hướng Dẫn Tương Tác Trực Tiếp (Bản V49)</h2>
+        <span>Bấm trực tiếp vào từng nút trên menu để xem chi tiết từng ô tích &amp; mẹo cài đặt</span>
       </div>
-      <div class="preview-grid">
-        <div class="preview-card" data-cap="Menu Chính PKAuto: Săn Boss, Train, PK Hit &amp; Run, Buff Elf &amp; 28 Hoạt Động">
-          <img src="auto_activities.jpg" alt="Menu Auto chính và 28 hoạt động" loading="lazy" />
-          <div class="cap">
-            <strong>Menu Chính · Auto PK · 28 Hoạt Động</strong>
-            <span>Săn Boss, Train, Hit &amp; Run, Kéo xe, Giảm Lag &amp; tích 28 Hoạt động</span>
+
+      <div class="pka-controls">
+        <div class="pka-top-row">
+          <div class="pka-presets">
+            <span class="pka-preset-lbl">Gợi ý cấu hình:</span>
+            <button type="button" data-preset="boss" class="pka-preset-btn pka-preset-boss">🏆 Cày Boss + PT Chia Nhóm</button>
+            <button type="button" data-preset="daily" class="pka-preset-btn pka-preset-daily">📅 Full Hoạt Động Ngày</button>
+            <button type="button" data-preset="afk" class="pka-preset-btn pka-preset-afk">🌙 Treo Train Đêm</button>
+            <button type="button" id="pkaClearPreset" class="pka-preset-btn pka-preset-clear">Tắt gợi ý</button>
+          </div>
+          <div class="pka-search-wrap">
+            <svg class="pka-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="pkaSearchInput" class="pka-search-input" type="text" placeholder="Tìm nhanh: Săn Boss, PT, Blood, Rã đồ..." />
+            <button id="pkaSearchClear" class="pka-search-clear" type="button" aria-label="Xóa tìm kiếm">✕</button>
+            <div id="pkaSearchDd" class="pka-search-dd"></div>
           </div>
         </div>
-        <div class="preview-card" data-cap="Menu Tiện Ích: Tự PT, Bán Chợ, Đấu Giá, Rã Đồ, Cường Hóa &amp; Cộng Điểm">
-          <img src="auto_utilities.jpg" alt="Menu Tiện ích tự động PT, chợ, rã đồ, mặc đồ" loading="lazy" />
-          <div class="cap">
-            <strong>Tiện Ích · Tự PT · Chợ · Rã &amp; Mặc Đồ</strong>
-            <span>Tự PT vào nhóm, dùng vật phẩm, bán chợ, rã đồ, nhận thư &amp; cưỡi thú</span>
+        <div id="pkaPresetBanner" class="pka-preset-banner"></div>
+      </div>
+
+      <div class="pka-shell">
+        <div class="pka-bar">
+          <div class="pka-bar-grp">
+            <button type="button" data-id="mo_kho" class="pka-b pka-pill pka-pill-sky">Mở Kho</button>
+            <button type="button" data-id="ghep_do" class="pka-b pka-pill pka-pill-grn">Ghép Đồ</button>
+            <button type="button" data-id="uu_tien_hd" class="pka-b pka-pill pka-pill-gld">Ưu tiên HĐ</button>
+            <button type="button" data-id="goc_nhin_45" class="pka-b pka-pill">Góc nhìn 45</button>
+            <button type="button" data-id="gom_coin" class="pka-b pka-pill pka-pill-gld">Gom Coin</button>
+          </div>
+          <div class="pka-bar-grp">
+            <button type="button" data-id="auto_hd_tab" class="pka-b pka-pill pka-pill-sky">Auto &amp; Hoạt động</button>
+            <button type="button" data-id="huong_dan_btn" class="pka-b pka-pill">Hướng Dẫn</button>
+            <button type="button" data-id="close_menu" class="pka-b pka-pill pka-pill-red" title="Thu gọn menu">✕</button>
+          </div>
+        </div>
+
+        <div class="pka-body">
+          <div class="pka-left">
+            <div class="pka-row-pair">
+              <button type="button" data-id="san_boss" class="pka-b pka-ctrl pka-on"><span>Săn Boss</span><span class="pka-tgl pka-tgl-on"></span></button>
+              <button type="button" data-id="san_boss" class="pka-b pka-gear" title="Cài đặt Săn Boss">⚙</button>
+            </div>
+            <div class="pka-row-pair">
+              <button type="button" data-id="train_bai" class="pka-b pka-ctrl pka-off"><span>Train Bãi</span><span class="pka-tgl pka-tgl-off"></span></button>
+              <button type="button" data-id="train_bai" class="pka-b pka-gear" title="Cài đặt Train Bãi">⚙</button>
+            </div>
+            <div class="pka-split">
+              <button type="button" data-id="phan_cong" class="pka-b pka-ctrl pka-off" style="justify-content:center;">Phản Công</button>
+              <button type="button" data-id="chu_dong" class="pka-b pka-red-btn">Chủ Động</button>
+            </div>
+            <div class="pka-row-pair">
+              <button type="button" data-id="keo_xe" class="pka-b pka-ctrl pka-off"><span>Kéo Xe</span><span class="pka-tgl pka-tgl-off"></span></button>
+              <button type="button" data-id="keo_xe" class="pka-b pka-gear" title="Cài đặt Kéo Xe">⚙</button>
+            </div>
+            <button type="button" data-id="hit_run" class="pka-b pka-ctrl pka-on"><span>Hit &amp; Run</span><span class="pka-tgl pka-tgl-on"></span></button>
+            <div class="pka-row-pair">
+              <button type="button" data-id="buff_elf" class="pka-b pka-ctrl pka-off"><span>Buff Elf</span><span class="pka-tgl pka-tgl-off"></span></button>
+              <button type="button" data-id="buff_elf" class="pka-b pka-gear" title="Cài đặt Buff Elf">⚙</button>
+            </div>
+            <div class="pka-row-pair">
+              <button type="button" data-id="skill_pk" class="pka-b pka-ctrl pka-on"><span>Skill PK (3)</span><span class="pka-tgl pka-tgl-on"></span></button>
+              <button type="button" data-id="skill_pk" class="pka-b pka-gear" title="Cài đặt Skill PK">⚙</button>
+            </div>
+            <div class="pka-row-pair">
+              <button type="button" data-id="nhat_bom" class="pka-b pka-ctrl pka-on"><span>Nhặt / Bơm</span><span style="font-size:11px;color:#a7f3d0;">Đang bật</span></button>
+              <button type="button" data-id="nhat_bom" class="pka-b pka-gear" title="Cài đặt Nhặt / Bơm">⚙</button>
+            </div>
+            <button type="button" data-id="ho_tro_pk" class="pka-b pka-blue-btn">Hỗ trợ &amp; PK (3/4) ▾</button>
+          </div>
+
+          <div class="pka-right">
+            <div class="pka-tabs">
+              <button id="pkaTabAct" type="button" class="pka-tab-btn active">Hoạt động (6/28)</button>
+              <button id="pkaTabUtil" type="button" class="pka-tab-btn">Tiện ích</button>
+            </div>
+            <div id="pkaTabGrid" class="pka-grid"></div>
+          </div>
+        </div>
+
+        <div class="pka-foot">
+          <div class="pka-bar-grp">
+            <button type="button" data-id="tai_khoan_sv" class="pka-b pka-pill">👤 Tài khoản • SV 412</button>
+            <button type="button" data-id="chon_nhan_vat" class="pka-b pka-pill pka-pill-sky">Nhân vật 1 ›</button>
+          </div>
+          <div class="pka-bar-grp">
+            <button type="button" data-id="dang_nhap_lai" class="pka-b pka-pill pka-pill-grn">Đăng nhập lại</button>
+            <button type="button" data-id="tu_vao" class="pka-b pka-pill pka-pill-grn">● Tự vào: BẬT</button>
+            <button type="button" data-id="cap_nhat_auto" class="pka-b pka-pill pka-pill-grn">Cập nhật Auto</button>
           </div>
         </div>
       </div>
+
+      <div class="pka-detail" id="pkaDetail">
+        <div class="pka-detail-head">
+          <div>
+            <div class="pka-badges">
+              <span id="pkaBadge" class="pka-badge">Chiến đấu chính</span>
+              <span id="pkaVerBadge" class="pka-ver-badge"></span>
+            </div>
+            <div id="pkaTitle" class="pka-detail-title"></div>
+            <div id="pkaSummary" class="pka-detail-sum"></div>
+          </div>
+          <button id="pkaSubToggle" type="button" class="pka-sub-btn">👁 Xem mô phỏng bảng ⚙ Săn Boss</button>
+        </div>
+
+        <div id="pkaSubBox" class="pka-sub-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#fde68a;">
+            <span>MÔ PHỎNG BẢNG ⚙ SĂN BOSS (Bấm từng khu vực để làm nổi bật cột giải thích bên dưới)</span>
+            <button id="pkaSubClose" type="button" style="background:#1e293b;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px;">Ẩn</button>
+          </div>
+          <div class="pka-sub-grid">
+            <button type="button" data-focus-col="0" class="pka-hotspot">
+              <div style="font-weight:700;color:#7dd3fc;margin-bottom:5px;">🗺️ BẢN ĐỒ (Tích nhiều map)</div>
+              <div><span class="pka-hs-tag">☐ Lãnh Địa VIP ›</span> <span class="pka-hs-tag">☐ Thánh Vực ›</span> <span class="pka-hs-tag pka-hs-gld">☑ Raklion 1</span> <span class="pka-hs-tag">☐ Kanturu 1/2</span></div>
+            </button>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button type="button" data-focus-col="1" class="pka-hotspot">
+                <div style="font-weight:700;color:#fcd34d;margin-bottom:4px;">👹 Ưu tiên Boss: [Hồn] → [NT] → [HK]</div>
+                <div><span class="pka-hs-tag pka-hs-gld">☑ [Hồn] Hồn Selupan</span> <span class="pka-hs-tag pka-hs-gld">☑ [NT] Ghost Aragog</span> <span class="pka-hs-tag pka-hs-gld">☑ [HK] Giant Mammoth</span></div>
+              </button>
+              <button type="button" data-focus-col="2" class="pka-hotspot">
+                <span class="pka-hs-tag pka-hs-gld">☑ Kênh: 1,2,3</span> <span class="pka-hs-tag" style="background:#0369a1;color:#fff;">All</span> <span class="pka-hs-tag pka-hs-gld">1</span> <span class="pka-hs-tag pka-hs-gld">2</span> <span class="pka-hs-tag pka-hs-gld">3</span> <span class="pka-hs-tag">4..9</span>
+              </button>
+              <button type="button" data-focus-col="3" class="pka-hotspot">
+                <span class="pka-hs-tag pka-hs-grn">☑ PT chia nhóm › (Mới V49)</span> <span class="pka-hs-tag">☐ Dịch chuyển nhanh</span> <span class="pka-hs-tag">⚙</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pkaCols" class="pka-cols pka-cols-4"></div>
+        <div id="pkaTip" class="pka-tip"></div>
+      </div>
+    </div>
     </div>
 
     <div class="section">
@@ -335,7 +674,7 @@
       <div class="cards">
         <div class="card">
           <h3>🎯 Săn Boss &amp; Train Bãi</h3>
-          <p>Săn nhiều map theo tọa độ, tự đảo kênh, né người, dùng Con dấu &amp; giữ bãi ổn định.</p>
+          <p>Săn nhiều map theo tọa độ, tự đảo kênh, PT chia nhóm 2 cột (V49), Phản Công kiểm tra chủ Boss 0ms &amp; giữ bãi ổn định.</p>
         </div>
         <div class="card">
           <h3>⚔️ 28 Hoạt Động &amp; NV</h3>
@@ -437,6 +776,1055 @@
             if (ot) otaEl.innerHTML = '🔄 Bản vá Auto trong game (OTA mới nhất): <strong>' + ot + '</strong> • Tự cập nhật khi mở game';
           }
         }).catch(function () {});
+    })();
+
+    (function () {
+      const ACTIVITIES = [
+      { id: 'nv_chinh_phu', label: 'NV Chính/Phụ', on: false, hasSub: false },
+      { id: 'nv_dung_si', label: 'NV Dũng Sĩ', on: true, hasSub: true },
+      { id: 'nv_dung_khi', label: 'NV Dũng Khí', on: false, hasSub: true },
+      { id: 'blood_castle', label: 'Blood Castle', on: true, done: true, hasSub: true },
+      { id: 'devil_square', label: 'Devil Square', on: true, done: true, hasSub: true },
+      { id: 'chaos_castle', label: 'Chaos Castle', on: false, hasSub: true },
+      { id: 'boss_me_cung', label: 'Boss Mê Cung', on: true, done: true, hasSub: true },
+      { id: 'boss_guild', label: 'Boss Guild', on: false, hasSub: true },
+      { id: 'rong_tan_cong', label: 'Rồng Tấn Công', on: true, hasSub: true },
+      { id: 'cry_wolf', label: 'Cry Wolf', on: false, hasSub: true },
+      { id: 'pvp_3v3', label: '3v3 Liên SV', on: true, hasSub: true },
+      { id: 'chu_than_xt', label: 'Chư Thần XT', on: false, hasSub: true },
+      { id: 'chu_than_chien', label: 'Chư Thần Chiến', on: false, hasSub: true },
+      { id: 'cong_thanh_chien', label: 'Công Thành Chiến', on: false, hasSub: true },
+      { id: 'thu_thach_quinton', label: 'Thử Thách Quinton', on: false, hasSub: true },
+      { id: 'thu_thach_jade', label: 'Thử Thách Jade', on: false, hasSub: true },
+    ];
+
+    const UTILITIES = [
+      { id: 'tu_pt', label: 'Tự PT & Vào nhóm', on: true, hasSub: true },
+      { id: 'tu_dung_vp', label: 'Tự Dùng Vật Phẩm', on: true, hasSub: true },
+      { id: 'ra_trang_bi', label: 'Rã Trang Bị', on: true, hasSub: true },
+      { id: 'tu_ban_cho', label: 'Tự Bán Chợ', on: true, hasSub: true },
+      { id: 'tu_dong_chat', label: 'Tự Động Chat', on: true, hasSub: true },
+      { id: 'tu_dau_gia', label: 'Tự Đấu Giá', on: false, hasSub: true },
+      { id: 'thien_than_ac_quy', label: 'Thiên Thần/Ác Quỷ', on: true, hasSub: true },
+      { id: 'cuong_hoa_ts', label: 'Cường Hóa & TS', on: false, hasSub: true },
+      { id: 'ghep_vat_pham', label: 'Ghép Vật Phẩm', on: false, hasSub: true },
+      { id: 'nhan_xoa_thu', label: 'Nhận & Xóa Thư', on: true, hasSub: false },
+      { id: 'tu_mac_do', label: 'Tự Mặc Đồ mạnh hơn', on: true, hasSub: false },
+      { id: 'tu_cong_diem', label: 'Tự Cộng Điểm', on: true, hasSub: false },
+      { id: 'tu_cuoi_thu', label: 'Tự Cưỡi Thú', on: true, hasSub: false },
+      { id: 'nhan_qua', label: 'Nhận Quà', on: true, hasSub: true },
+    ];
+
+    // =========================================================
+    // 2. PRESETS
+    // =========================================================
+    const PRESETS = {
+      boss: {
+        tab: 'act',
+        focus: 'san_boss',
+        ids: ['san_boss', 'phan_cong', 'hit_run', 'skill_pk', 'nhat_bom', 'ho_tro_pk', 'nv_dung_si', 'tu_pt', 'tu_cuoi_thu'],
+        text: '<strong>Cấu hình Cày Boss + PT chia nhóm:</strong> Bật <b>Săn Boss</b> (kèm <b>PT chia nhóm</b> trong ⚙), chọn <b>Phản Công</b> (V48 tự kiểm tra chủ Boss 0ms) hoặc <b>Chủ Động</b> nếu muốn giành bãi, bật <b>Hit &amp; Run</b>, <b>Skill PK</b>, <b>Nhặt / Bơm</b> và <b>Tự Cưỡi Thú</b>.'
+      },
+      daily: {
+        tab: 'act',
+        focus: 'uu_tien_hd',
+        ids: ['uu_tien_hd', 'nv_dung_si', 'blood_castle', 'devil_square', 'boss_me_cung', 'rong_tan_cong', 'pvp_3v3', 'nhan_xoa_thu', 'nhan_qua'],
+        text: '<strong>Cấu hình Chạy Full Hoạt Động Ngày:</strong> Bật <b>Ưu tiên HĐ</b> trên thanh đầu để tự tạm dừng Săn Boss/Train khi tới giờ sự kiện. Tích <b>NV Dũng Sĩ</b>, <b>Blood Castle</b>, <b>Devil Square</b>, <b>Boss Mê Cung</b>, <b>Rồng Tấn Công</b>, <b>3v3 Liên SV</b> cùng <b>Nhận Quà</b>.'
+      },
+      afk: {
+        tab: 'util',
+        focus: 'train_bai',
+        ids: ['train_bai', 'phan_cong', 'buff_elf', 'nhat_bom', 'ra_trang_bi', 'tu_ban_cho', 'tu_mac_do', 'tu_cong_diem', 'tu_cuoi_thu'],
+        text: '<strong>Cấu hình Treo Train Đêm An Toàn:</strong> Bật <b>Train Bãi</b> + <b>Phản Công</b> (chỉ đánh trả khi bị PK), kết hợp <b>Rã Trang Bị</b> + <b>Tự Bán Chợ</b> để không bao giờ đầy túi và <b>Tự Mặc Đồ mạnh hơn</b> + <b>Tự Cộng Điểm</b>.'
+      }
+    };
+
+    // =========================================================
+    // 3. DETAILED MULTI-COLUMN GUIDES FOR EVERY BUTTON
+    // =========================================================
+    const GUIDES = {
+      san_boss: {
+        title: 'Săn Boss (Công tắc + Cài đặt ⚙)',
+        badge: 'Chiến đấu chính',
+        version: 'Cập nhật V49',
+        hasSubPreview: true,
+        summary: 'Tự động quét thời gian hồi sinh, chuyển kênh, chạy tới tọa độ Boss và tiêu diệt theo thứ tự ưu tiên. Bấm biểu tượng ⚙ bên cạnh để chọn nhiều bản đồ, lọc từng Boss, chọn kênh K1–K9 và chia cặp PT.',
+        columns: [
+          {
+            icon: '🗺️',
+            title: '1. Bản đồ (Chọn nhiều Map)',
+            items: [
+              'Tích chọn cùng lúc nhiều map: Lãnh Địa VIP, Thánh Vực, Raklion 1/2, Di Chỉ & Phế Tích Kanturu, Icarus 1–3, Aida 1–2.',
+              'Auto tự xoay vòng qua tất cả map đã tích dựa trên Boss nào đang sống hoặc sắp ra.',
+              'Nút "Bỏ hết" giúp xóa nhanh toàn bộ map đang chọn khi muốn chuyển vùng săn mới.'
+            ]
+          },
+          {
+            icon: '👹',
+            title: '2. Danh sách & Ưu tiên Boss',
+            items: [
+              'Mỗi map liệt kê rõ nhóm Boss kèm tọa độ/cấp: [Hồn] Boss Hồn, [NT] Ngoại Thành, [HK] Hoàng Kim.',
+              'Thứ tự ưu tiên chuẩn của Auto: Boss Hồn → Ngoại Thành → Hoàng Kim (có thể tích hoặc bỏ từng con).',
+              'Nút "Tắt hết" bỏ chọn nhanh toàn bộ Boss trong map đang xem.'
+            ]
+          },
+          {
+            icon: '📡',
+            title: '3. Kênh đánh (K1 – K9)',
+            items: [
+              'Bấm từng ô số 1 đến 9 để giới hạn kênh muốn săn (ví dụ chỉ đánh K1, K2, K3 cho ít cạnh tranh).',
+              'Bấm "All" để chọn/bỏ nhanh toàn bộ 9 kênh.',
+              'Hết Boss ở kênh hiện tại, Auto tự đổi sang kênh tiếp theo có Boss sống gần nhất.'
+            ]
+          },
+          {
+            icon: '🤝',
+            title: '4. PT chia nhóm (V49) & Dịch chuyển',
+            items: [
+              'PT chia nhóm ›: Giao diện 2 cột (Cột 1: Acc chưa ghép, Cột 2: Các cặp đã chia). Tự lập PT không cần chọn Leader tay và tự né Boss các cặp khác đang ăn.',
+              'Dịch chuyển nhanh: Dùng dịch chuyển nhanh đến điểm gần Boss để rút ngắn thời gian chạy.',
+              'Mục "Né người" cũ đã được gỡ bỏ từ V49 để tối ưu tốc độ xử lý.'
+            ]
+          }
+        ],
+        tip: 'Mẹo thực tế: Nếu chạy nhiều giả lập cùng săn Boss, hãy bật "PT chia nhóm" và ghép từng cặp 2–3 acc trong bảng ⚙ Săn Boss — các cặp sẽ tự chia Boss khác nhau (0ms) mà không đánh trùng 1 con.'
+      },
+
+      train_bai: {
+        title: 'Train Bãi (Treo máy cày cấp & farm quái)',
+        badge: 'Chiến đấu chính',
+        summary: 'Đưa nhân vật ra bãi quái đã lưu hoặc map chỉ định để đánh quái liên tục, tự quay lại đúng tọa độ nếu bị đẩy lệch hoặc chết hồi sinh.',
+        columns: [
+          {
+            icon: '📍',
+            title: '1. Lưu tọa độ & Map Train',
+            items: [
+              'Bấm ⚙ để chọn map, kênh và lưu tọa độ bãi quái VIP hiện tại.',
+              'Tự động chạy về đúng tâm bãi nếu nhân vật bị kéo xa khi đuổi quái hoặc sau khi đi hoạt động xong.'
+            ]
+          },
+          {
+            icon: '⚔️',
+            title: '2. Phối hợp với Săn Boss',
+            items: [
+              'Có thể bật song song cả Train Bãi và Săn Boss: khi Boss đang hồi chưa ra, acc tự về bãi Train cày EXP.',
+              'Ngay khi Boss sắp hồi sinh, Auto tạm rời bãi Train để đi săn Boss rồi tự quay lại.'
+            ]
+          },
+          {
+            icon: '🛡️',
+            title: '3. Giữ bãi & An toàn AFK',
+            items: [
+              'Kết hợp tốt nhất với "Phản Công" và "Hồi sinh tại chỗ" trong Hỗ trợ & PK.',
+              'Bật thêm Rã Trang Bị + Nhặt/Bơm để treo xuyên đêm không đầy rương.'
+            ]
+          }
+        ],
+        tip: 'Khi treo đêm ở map đông người, nên để chế độ "Phản Công" thay vì "Chủ Động" để tránh bị đỏ tên (PK) không cần thiết.'
+      },
+
+      phan_cong: {
+        title: 'Phản Công (Chế độ PK thông minh)',
+        badge: 'Chế độ PK',
+        version: 'Cập nhật V48',
+        summary: 'Giữ hòa bình khi đang di chuyển và farm bình thường; tự bật PK đánh trả khi bị tấn công hoặc khi phát hiện người lạ đang giữ quyền sở hữu Boss.',
+        columns: [
+          {
+            icon: '🕊️',
+            title: '1. Hòa bình lúc di chuyển',
+            items: [
+              'Trên đường chạy tới bãi Boss hoặc bãi Train, nhân vật giữ trạng thái hòa bình để không dính PK dọc đường.',
+              'Chỉ chuyển sang đánh trả nếu có người chủ động gây sát thương lên mình.'
+            ]
+          },
+          {
+            icon: '🎯',
+            title: '2. Kiểm tra chủ Boss 0ms (V48)',
+            items: [
+              'Tại bãi Boss / Boss NV Dũng Sĩ, Auto đọc trực tiếp ID người đang giữ Boss (0ms, không lag).',
+              'Nếu chính mình, đồng đội PT hoặc Guild giữ Boss: giữ hòa bình cho người ngoài đánh phụ cho nhanh tụt máu.',
+              'Nếu người lạ giữ Boss: lập tức mượn chế độ PK và khóa mục tiêu đánh người đó giành lại Boss.'
+            ]
+          },
+          {
+            icon: '🔥',
+            title: '3. Cắt máu thấp (Low HP)',
+            items: [
+              'Khi Boss tụt xuống ngưỡng máu thấp đã cài đặt, Auto vẫn sẵn sàng kích hoạt PK để bảo vệ quyền ăn đồ cuối.',
+              'Tôn trọng toàn bộ danh sách Né Guild/Đội và Bỏ qua Giả lập.'
+            ]
+          }
+        ],
+        tip: 'Đây là chế độ khuyên dùng nhất cho cả Săn Boss lẫn Train Bãi vì vừa tận dụng được người ngoài đánh phụ Boss, vừa giành lại ngay nếu bị mất chủ Boss.'
+      },
+
+      chu_dong: {
+        title: 'Chủ Động (PK dọn bãi không chờ)',
+        badge: 'Chế độ PK',
+        version: 'Cập nhật V48',
+        summary: 'Tự động bật PK và tấn công ngay mọi người chơi lạ trong tầm nhìn (ngoại trừ đồng minh/Guild/giả lập cùng dàn) mà không cần chờ tới đúng tọa độ.',
+        columns: [
+          {
+            icon: '⚡',
+            title: '1. Đánh ngay không chờ tọa độ (V48)',
+            items: [
+              'Bỏ qua rào cản chờ tới tâm bãi: gặp địch trong tầm là lập tức áp sát và ra skill.',
+              'Phù hợp khi đi chiếm bãi Boss nóng hoặc săn người tranh chấp liên tục.'
+            ]
+          },
+          {
+            icon: '👥',
+            title: '2. Bộ lọc an toàn đồng minh',
+            items: [
+              'Vẫn tự động bỏ qua thành viên cùng PT, cùng Guild và các acc giả lập của bạn nếu đã bật trong "Hỗ trợ & PK".',
+              'Tự tắt PK tạm thời khi đang ở vùng an toàn (Safe Zone).'
+            ]
+          },
+          {
+            icon: '⚔️',
+            title: '3. Kết hợp Skill PK & Hit & Run',
+            items: [
+              'Nên bật kèm "Skill PK (3)" để tung combo sát thương mạnh nhất lên người.',
+              'Bật thêm "Hit & Run" nếu chơi phái tay dài (Elf, DW) để vừa di chuyển vừa thả diều.'
+            ]
+          }
+        ],
+        tip: 'Chỉ nên bật "Chủ Động" khi acc có lực chiến tốt và muốn dọn sạch đối thủ ở map Boss cạnh tranh cao; tránh bật khi treo đêm ở bãi bình thường.'
+      },
+
+      keo_xe: {
+        title: 'Kéo Xe (Theo sau acc chính)',
+        badge: 'Hỗ trợ tổ đội',
+        summary: 'Cho các acc phụ (clone, buff) tự động bám sát theo tọa độ, chuyển map và chuyển kênh cùng với acc chính.',
+        columns: [
+          {
+            icon: '🚗',
+            title: '1. Chọn acc trưởng nhóm',
+            items: [
+              'Bấm ⚙ để chọn tên nhân vật acc chính mà các acc phụ sẽ bám theo.',
+              'Acc phụ tự đồng bộ map và kênh mỗi khi acc chính dịch chuyển.'
+            ]
+          },
+          {
+            icon: '🛡️',
+            title: '2. Phối hợp đánh & Buff',
+            items: [
+              'Acc phụ tự đánh phụ mục tiêu acc chính đang đánh hoặc ưu tiên buff máu/công nếu bật kèm Buff Elf.',
+              'Phù hợp cho đội hình 1 acc Dame chính + 1–2 acc Elf Buff / acc nhặt đồ.'
+            ]
+          }
+        ],
+        tip: 'Nếu bạn chỉ muốn chia cặp đi săn Boss riêng rẽ chứ không bám chung 1 bãi, hãy dùng "PT chia nhóm" trong ⚙ Săn Boss thay vì Kéo Xe.'
+      },
+
+      hit_run: {
+        title: 'Hit & Run (Thả diều di chuyển né đòn)',
+        badge: 'Chiến đấu',
+        summary: 'Tự động vừa ra chiêu vừa di chuyển giữ khoảng cách với mục tiêu PK hoặc Boss có sát thương cận chiến mạnh.',
+        columns: [
+          {
+            icon: '🏃',
+            title: '1. Cơ chế thả diều',
+            items: [
+              'Sau mỗi nhịp tung kỹ năng, nhân vật tự bước lùi hoặc vòng ngang để tránh bị áp sát dồn sát thương.',
+              'Giảm đáng kể lượng máu mất khi PK với các phái cận chiến (DK, RF).'
+            ]
+          },
+          {
+            icon: '🏹',
+            title: '2. Phái khuyên dùng',
+            items: [
+              'Rất hiệu quả cho Elf, DW và các phái tầm xa.',
+              'Với phái cận chiến lực chiến cao muốn đứng tank Boss nhanh, có thể tắt để tối đa tốc độ đánh.'
+            ]
+          }
+        ],
+        tip: 'Kết hợp Hit & Run + Skill PK sẽ giúp acc tầm xa giữ lợi thế rất lớn khi giao tranh 1v1 tại bãi Boss.'
+      },
+
+      buff_elf: {
+        title: 'Buff Elf (Tự buff cho bản thân & đồng đội)',
+        badge: 'Hỗ trợ tổ đội',
+        summary: 'Tự động duy trì các kỹ năng buff tăng công, tăng thủ và hồi máu cho bản thân cũng như thành viên trong PT.',
+        columns: [
+          {
+            icon: '✨',
+            title: '1. Buff định kỳ tự động',
+            items: [
+              'Tự kiểm tra thời gian hết buff để kích hoạt lại ngay, không bị ngắt quãng khi đang đánh Boss.',
+              'Bấm ⚙ để chọn các skill buff muốn dùng và ưu tiên hồi máu khi đồng đội tụt HP.'
+            ]
+          },
+          {
+            icon: '💚',
+            title: '2. Hỗ trợ tổ đội Kéo Xe / PT',
+            items: [
+              'Tự xoay sang buff cho acc Dame chính khi đi chung PT săn Boss hoặc đi phụ bản.',
+              'Giảm tối đa tỷ lệ chết bất ngờ ở các Boss cấp cao như Raklion, Thánh Vực.'
+            ]
+          }
+        ],
+        tip: 'Dành riêng cho nhân vật Elf; các phái khác nên tắt để Auto không tốn chu kỳ kiểm tra skill buff.'
+      },
+
+      skill_pk: {
+        title: 'Skill PK (3) — Bộ kỹ năng chuyên PK',
+        badge: 'Chiến đấu',
+        summary: 'Tự động chuyển sang chuỗi kỹ năng PK đã chọn (hiển thị số lượng skill đang bật, ví dụ 3) ngay khi giao tranh với người chơi khác.',
+        columns: [
+          {
+            icon: '🔥',
+            title: '1. Tách riêng Skill Farm & Skill PK',
+            items: [
+              'Khi đánh quái/Boss dùng skill diện rộng hoặc DPS đều; khi gặp người tự chuyển sang combo dồn sát thương/khống chế.',
+              'Bấm ⚙ để tích chọn các ô kỹ năng muốn ưu tiên dùng lúc PK.'
+            ]
+          },
+          {
+            icon: '⏱️',
+            title: '2. Tối ưu hồi chiêu',
+            items: [
+              'Tự động xoay tua skill theo thời gian hồi chiêu để không bị đứng khựng nhân vật.',
+              'Phối hợp mượt với cả hai chế độ Phản Công và Chủ Động.'
+            ]
+          }
+        ],
+        tip: 'Nên chọn 2–3 kỹ năng có hiệu ứng choáng/đẩy lùi hoặc sát thương đơn mục tiêu mạnh nhất trong bảng ⚙ Skill PK.'
+      },
+
+      nhat_bom: {
+        title: 'Nhặt / Bơm (Lọc nhặt đồ & Tự bơm HP/MP)',
+        badge: 'Sinh tồn & Loot',
+        summary: 'Kiểm soát toàn bộ bộ lọc nhặt vật phẩm rơi ra từ Boss/quái và ngưỡng tự động bơm bình máu, mana.',
+        columns: [
+          {
+            icon: '💎',
+            title: '1. Bộ lọc Nhặt Đồ thông minh',
+            items: [
+              'Bấm ⚙ để chọn nhặt theo phẩm chất (Hoàn Hảo, Thần, Ngọc, Vé sự kiện, Zen).',
+              'Bỏ qua đồ rác trắng/xanh giúp rương luôn thoáng và không mất thời gian chạy nhặt.'
+            ]
+          },
+          {
+            icon: '🧪',
+            title: '2. Ngưỡng Bơm Máu / Mana',
+            items: [
+              'Cài đặt % HP và % MP để Auto tự bấm bình hồi phục kịp thời khi đánh Boss hoặc PK.',
+              'Tự mua bổ sung bình máu khi gần cạn nếu có cấu hình mua tự động.'
+            ]
+          }
+        ],
+        tip: 'Luôn để bật Nhặt / Bơm khi Săn Boss để không bỏ sót Ngọc hoặc trang bị Hoàn Hảo ngay khi Boss vừa ngã.'
+      },
+
+      ho_tro_pk: {
+        title: 'Hỗ trợ & PK (3/4) — 4 Tùy chọn an toàn tổ đội',
+        badge: 'Cài đặt nâng cao',
+        summary: 'Menu xổ xuống gom 4 thiết lập bảo vệ đồng đội và hồi sinh (con số 3/4 cho biết đang bật 3 trên 4 mục).',
+        columns: [
+          {
+            icon: '🛡️',
+            title: '1. Né Guild / Đội',
+            items: [
+              'Không bao giờ khóa mục tiêu PK vào thành viên cùng Guild hoặc cùng tổ đội PT.',
+              'Khuyên luôn bật để tránh bắn nhầm người nhà lúc tranh Boss đông.'
+            ]
+          },
+          {
+            icon: '🤝',
+            title: '2. Hỗ trợ đội (Assist Team)',
+            items: [
+              'Khi đồng đội trong nhóm bị người lạ tấn công, nhân vật tự quay sang hỗ trợ đánh kẻ địch đó.',
+              'Rất mạnh khi đi săn Boss theo cặp PT chia nhóm.'
+            ]
+          },
+          {
+            icon: '🖥️',
+            title: '3. Bỏ qua Giả lập (Skip Emu)',
+            items: [
+              'Tự nhận diện danh sách các acc đang chạy trên cùng dàn giả lập PC để không đánh nhầm lẫn nhau dù khác Guild.',
+              'Đồng bộ tự động qua danh sách roster của tool PC.'
+            ]
+          },
+          {
+            icon: '💫',
+            title: '4. Hồi sinh tại chỗ',
+            items: [
+              'Khi bị hạ gục tại bãi Boss/Train, tự chọn hồi sinh tại chỗ để quay lại chiến đấu ngay thay vì về thành.',
+              'Nên bật khi đang tranh Boss quan trọng, tắt nếu muốn tiết kiệm tài nguyên hồi sinh.'
+            ]
+          }
+        ],
+        tip: 'Bộ 3 khuyên bật mặc định: Né Guild/Đội + Bỏ qua Giả lập + Hỗ trợ đội. Chỉ bật Hồi sinh tại chỗ khi cần bám bãi gắt.'
+      },
+
+      // TOP BAR
+      mo_kho: {
+        title: 'Mở Kho (Mở nhanh Rương Đồ từ xa)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Mở thẳng giao diện Kho đồ (Warehouse) ngay tại chỗ mà không cần chạy về NPC trong thành, tiện cất Ngọc và đồ quý giữa lúc cày.',
+        columns: [
+          { icon: '📦', title: '1. Thao tác 1 chạm', items: ['Bấm là mở ngay bảng Kho của game.', 'Tiết kiệm thời gian chạy về Lorencia/Noria khi rương đầy đồ ngon.'] },
+          { icon: '🔒', title: '2. Bảo quản đồ giá trị', items: ['Cất nhanh trang bị VIP, Ngọc quý trước khi để Auto chạy Rã Trang Bị hoặc Bán Chợ.'] }
+        ],
+        tip: 'Rất hữu ích sau khi vừa ăn xong đợt Boss Hoàng Kim rơi nhiều trang bị.'
+      },
+
+      ghep_do: {
+        title: 'Ghép Đồ (Mở nhanh giao diện Chế Tạo / Ghép)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Truy cập nhanh bảng ghép nguyên liệu, vé phụ bản (Blood/Devil) hoặc nâng bậc trang bị mà không phải tìm qua nhiều menu game.',
+        columns: [
+          { icon: '⚒️', title: '1. Ghép vé & nguyên liệu', items: ['Tạo nhanh Áo Tàng Hình (Blood Castle), Vé Quỷ (Devil Square) và các vật phẩm ghép.'] },
+          { icon: '⚡', title: '2. Kết hợp tự động', items: ['Nếu muốn Auto tự ghép định kỳ khi rảnh, hãy bật thêm mục "Ghép Vật Phẩm" trong tab Tiện ích.'] }
+        ],
+        tip: 'Dùng nút này khi bạn muốn tự kiểm tra tỷ lệ ghép hoặc thao tác thủ công nhanh.'
+      },
+
+      uu_tien_hd: {
+        title: 'Ưu tiên HĐ (Lịch & Thứ tự ưu tiên Hoạt Động)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Thiết lập khung giờ và thứ tự ưu tiên giữa các hoạt động ngày so với Săn Boss / Train Bãi.',
+        columns: [
+          { icon: '📅', title: '1. Chèn lịch tự động', items: ['Khi tới giờ Blood Castle, Devil Square, Rồng Tấn Công..., Auto tự tạm dừng Săn Boss/Train để vào sự kiện.', 'Chạy xong sự kiện tự quay lại Săn Boss/Train bình thường.'] },
+          { icon: '🔢', title: '2. Sắp xếp mức ưu tiên', items: ['Quy định hoạt động nào được làm trước nếu trùng khung giờ (ví dụ ưu tiên Boss Guild hoặc Công Thành Chiến trước).'] }
+        ],
+        tip: 'Luôn để sáng nút "Ưu tiên HĐ" nếu bạn tích nhiều hoạt động ngày để không bỏ lỡ giờ mở cổng.'
+      },
+
+      goc_nhin_45: {
+        title: 'Góc nhìn 45 (Chỉnh góc camera & Giảm lag)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Điều chỉnh góc camera nghiêng 45 độ giúp quan sát bãi Boss rộng hơn, dễ nhìn người chơi xung quanh và kết hợp tùy chọn giảm lag nhẹ máy.',
+        columns: [
+          { icon: '🎥', title: '1. Mở rộng tầm quan sát', items: ['Xoay camera ra góc nhìn thoáng, dễ thấy Boss xuất hiện và đối thủ tiếp cận từ xa.'] },
+          { icon: '🚀', title: '2. Tối ưu FPS giả lập', items: ['Giúp giữ ổn định 60 FPS khi treo nhiều cửa sổ LDPlayer cùng lúc.'] }
+        ],
+        tip: 'Nên bật khi chạy từ 3 giả lập trở lên để màn hình vừa thoáng vừa mượt.'
+      },
+
+      gom_coin: {
+        title: 'Gom Coin (Tự động gom / chuyển Coin giữa các acc)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Mở trang cấu hình Gom Coin hỗ trợ quản lý nguồn tài nguyên / Coin thu được từ chợ và hoạt động cho dàn nhiều acc.',
+        columns: [
+          { icon: '💰', title: '1. Gom tài nguyên tập trung', items: ['Thiết lập acc nhận chính và mức Coin giữ lại trên acc phụ.', 'Hạn chế thao tác giao dịch thủ công lặp đi lặp lại trên nhiều giả lập.'] },
+          { icon: '📊', title: '2. Phối hợp Tự Bán Chợ', items: ['Chạy song song với "Tự Bán Chợ" trong tab Tiện ích để tự biến đồ farm được thành Coin rồi gom về acc chính.'] }
+        ],
+        tip: 'Kiểm tra kỹ tên nhân vật nhận Coin trước khi kích hoạt để tránh chuyển nhầm.'
+      },
+
+      auto_hd_tab: {
+        title: 'Auto & Hoạt động (Màn hình điều khiển chính)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Tab hiển thị chính chứa toàn bộ công tắc chiến đấu bên trái và 2 bảng Hoạt động / Tiện ích bên phải.',
+        columns: [
+          { icon: '🎛️', title: '1. Toàn bộ cài đặt tập trung', items: ['Quản lý trạng thái Bật/Tắt nhanh chỉ bằng 1 chạm.', 'Các hoạt động đã làm xong trong ngày sẽ hiện nhãn màu xanh lá "(Xong)".'] },
+          { icon: '🔄', title: '2. Tự lưu cấu hình', items: ['Mọi thay đổi được lưu tự động theo từng nhân vật/giả lập, không bị mất khi đăng nhập lại.'] }
+        ],
+        tip: 'Bấm nút này bất cứ lúc nào để quay về màn hình điều khiển chính.'
+      },
+
+      huong_dan_btn: {
+        title: 'Hướng Dẫn (Tài liệu & Ghi chú ngay trong game)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Mở bảng tóm tắt cách dùng các tính năng chính và lưu ý cài đặt ngay trên giao diện nổi trong game.',
+        columns: [
+          { icon: '📖', title: '1. Tra cứu nhanh', items: ['Xem nhanh tác dụng của các mục chính mà không cần thoát game.'] },
+          { icon: '🌐', title: '2. Đồng bộ với bản Web', items: ['Trang web tương tác bạn đang xem chính là phiên bản trực quan đầy đủ và chi tiết hơn của mục này.'] }
+        ],
+        tip: 'Bạn có thể gửi trực tiếp link trang web này cho người dùng mới để họ bấm xem từng nút cực dễ hiểu.'
+      },
+
+      close_menu: {
+        title: 'Nút ✕ (Thu gọn Menu thành nút nổi)',
+        badge: 'Thanh công cụ trên',
+        summary: 'Ẩn bảng cài đặt về biểu tượng nút nổi nhỏ gọn trên màn hình game trong khi Auto vẫn tiếp tục chạy ngầm bình thường.',
+        columns: [
+          { icon: '📱', title: '1. Không dừng Auto', items: ['Đóng menu chỉ giúp gọn màn hình game, toàn bộ Săn Boss / Train / Hoạt động vẫn chạy liên tục.'] },
+          { icon: '👆', title: '2. Mở lại bất cứ lúc nào', items: ['Chạm lại vào viên thuốc (nút nổi PKAuto) có thể kéo thả quanh màn hình để mở lại bảng.'] }
+        ],
+        tip: 'Thu gọn menu khi treo máy giúp giảm tải vẽ UI và dễ quan sát nhân vật.'
+      },
+
+      // BOTTOM BAR
+      tai_khoan_sv: {
+        title: 'Thông tin Tài khoản & Server (Ví dụ SV 412)',
+        badge: 'Thanh trạng thái dưới',
+        summary: 'Hiển thị tên đăng nhập, mật khẩu (có nút ẩn/hiện) và mã Server đang chọn để phục vụ tính năng tự động đăng nhập lại khi mất kết nối.',
+        columns: [
+          { icon: '🔑', title: '1. Lưu thông tin tự vào game', items: ['Điền sẵn tài khoản, mật khẩu và số Server để khi game văng hoặc bảo trì xong, Auto tự gõ và vào lại.'] },
+          { icon: '👁️', title: '2. Bảo mật hiển thị', items: ['Mật khẩu mặc định được che dấu *****, có biểu tượng con mắt để kiểm tra khi cần.'] }
+        ],
+        tip: 'Đảm bảo điền đúng số Server hiện tại để tránh Auto đăng nhập nhầm sang server khác.'
+      },
+
+      chon_nhan_vat: {
+        title: 'Nhân vật 1 › (Chọn vị trí nhân vật tự vào)',
+        badge: 'Thanh trạng thái dưới',
+        summary: 'Chọn ô nhân vật số mấy (1, 2, 3...) mà Auto sẽ tự bấm chọn sau khi đăng nhập vào màn hình chọn nhân vật.',
+        columns: [
+          { icon: '🧙', title: '1. Đúng slot nhân vật', items: ['Hỗ trợ tài khoản có nhiều nhân vật trên cùng 1 server.', 'Tự chọn đúng vị trí đã cài đặt mỗi khi Tự vào chạy.'] }
+        ],
+        tip: 'Kiểm tra lại thứ tự nhân vật trong màn hình chọn tướng nếu bạn mới tạo thêm nhân vật phụ.'
+      },
+
+      dang_nhap_lai: {
+        title: 'Đăng nhập lại (Reconnect thủ công 1 chạm)',
+        badge: 'Thanh trạng thái dưới',
+        summary: 'Kích hoạt lại quy trình đăng nhập vào game ngay lập tức khi nhân vật bị kẹt mạng, đứng hình hoặc vừa đổi thông tin tài khoản.',
+        columns: [
+          { icon: '🔁', title: '1. Xử lý nhanh khi kẹt game', items: ['Không cần thoát ra gõ tay lại tài khoản/mật khẩu.', 'Tự động vào lại đúng Server và Nhân vật đã chọn.'] }
+        ],
+        tip: 'Hữu ích khi bạn vừa đổi acc trên giả lập và muốn vào game nhanh.'
+      },
+
+      tu_vao: {
+        title: 'Tự vào: BẬT (Auto Reconnect khi rớt mạng)',
+        badge: 'Thanh trạng thái dưới',
+        summary: 'Công tắc bật/tắt tính năng tự động đăng nhập lại và khôi phục trạng thái Auto nếu game bị ngắt kết nối hoặc văng ra màn hình đăng nhập.',
+        columns: [
+          { icon: '🟢', title: '1. Treo máy 24/7 không gián đoạn', items: ['Phát hiện màn hình mất kết nối / đăng nhập và tự bấm vào lại game.', 'Sau khi vào lại map, tự tiếp tục Săn Boss hoặc Train Bãi.'] },
+          { icon: '⏸️', title: '2. Khi nào nên tắt?', items: ['Tắt tạm khi bạn muốn đăng nhập acc đó trên điện thoại khác để tránh bị đá qua đá lại.'] }
+        ],
+        tip: 'Luôn để "Tự vào: BẬT" khi treo đêm hoặc đi làm xa không canh máy.'
+      },
+
+      cap_nhat_auto: {
+        title: 'Cập nhật Auto (Tải bản vá OTA mới nhất)',
+        badge: 'Thanh trạng thái dưới',
+        summary: 'Kiểm tra và tải ngay phiên bản script PKAuto mới nhất từ máy chủ OTA mà không cần gỡ cài đặt lại file APK.',
+        columns: [
+          { icon: '☁️', title: '1. Cập nhật nóng trong vài giây', items: ['Tự tải các bản sửa lỗi và tính năng mới (như V47, V48, V49) trực tiếp trong game.', 'Giữ nguyên toàn bộ cài đặt hiện tại của bạn.'] },
+          { icon: '✅', title: '2. Đồng bộ nhiều giả lập', items: ['Sau khi bấm cập nhật, toàn bộ sửa lỗi về tốc độ tick, PK và PT chia nhóm sẽ có hiệu lực ngay.'] }
+        ],
+        tip: 'Mỗi khi có thông báo bản vá mới, chỉ cần bấm "Cập nhật Auto" là dùng được ngay.'
+      },
+
+      // ACTIVITIES (16)
+      nv_chinh_phu: {
+        title: 'NV Chính/Phụ (Tự làm chuỗi nhiệm vụ cốt truyện)',
+        badge: 'Hoạt động',
+        summary: 'Tự động nhận, chạy đánh quái, nói chuyện NPC và trả nhiệm vụ Chính tuyến / Phụ tuyến để mở khóa tính năng và lên cấp nhanh cho acc mới.',
+        columns: [
+          { icon: '📜', title: '1. Cày cấp đầu game', items: ['Rất tiện cho acc mới tạo hoặc vừa chuyển sinh cần chạy chuỗi nhiệm vụ mở map.', 'Tự bỏ qua hội thoại và tự mặc đồ nhiệm vụ nếu bật kèm Tự Mặc Đồ.'] },
+          { icon: '⚙️', title: '2. Tắt khi đã Max chuỗi', items: ['Acc cấp cao đã xong hết nhiệm vụ chính nên tắt để tránh tốn chu kỳ kiểm tra.'] }
+        ],
+        tip: 'Nên bật cho acc dưới cấp 200; acc cấp cao săn Boss thì tắt đi cho gọn.'
+      },
+
+      nv_dung_si: {
+        title: 'NV Dũng Sĩ › (Nhiệm vụ săn Boss Dũng Sĩ)',
+        badge: 'Hoạt động',
+        version: 'Cập nhật V47',
+        summary: 'Tự nhận và chạy đi tiêu diệt Boss của chuỗi Nhiệm vụ Dũng Sĩ hàng ngày để nhận điểm thưởng và tài nguyên hiếm.',
+        columns: [
+          { icon: '🗡️', title: '1. Tự chạy chuỗi Dũng Sĩ', items: ['Tự động tìm đúng map/kênh có Boss Dũng Sĩ, đánh xong tự trả nhiệm vụ và nhận lượt tiếp theo.'] },
+          { icon: '⚔️', title: '2. Nhường PK tại bãi Boss (V47)', items: ['Từ V47, khi đã tới bãi Boss Dũng Sĩ, Auto tự mở khóa quyền PK (Phản Công / Chủ Động) để không bị đứng im chịu đòn khi bị tranh bãi.', 'Xử lý xong địch lại tự đánh tiếp Boss Dũng Sĩ.'] }
+        ],
+        tip: 'Hoạt động rất giá trị mỗi ngày — nên tích sẵn và để chạy kèm Phản Công.'
+      },
+
+      nv_dung_khi: {
+        title: 'NV Dũng Khí › (Nhiệm vụ hàng ngày kiếm điểm Dũng Khí)',
+        badge: 'Hoạt động',
+        summary: 'Tự động hoàn thành các mốc nhiệm vụ Dũng Khí để tích điểm đổi phần thưởng tuần/ngày.',
+        columns: [
+          { icon: '🛡️', title: '1. Tự động chạy mốc', items: ['Tự kiểm tra nhiệm vụ còn lượt trong ngày, di chuyển làm và nhận thưởng mốc.'] },
+          { icon: '🎯', title: '2. Tùy chỉnh trong mục ›', items: ['Bấm vào dòng để chọn loại nhiệm vụ muốn ưu tiên làm hoặc bỏ qua các mục khó.'] }
+        ],
+        tip: 'Phù hợp bật vào buổi sáng hoặc khung giờ ít Boss để dọn sạch nhiệm vụ ngày.'
+      },
+
+      blood_castle: {
+        title: 'Blood Castle › (Huyết Lâu — Farm EXP khủng)',
+        badge: 'Hoạt động',
+        summary: 'Tự động chuẩn bị vé, báo danh đúng giờ, vào phó bản phá cổng, diệt quái nhận lượng EXP cực lớn và hoàn thành trả nhiệm vụ Thiên Sứ.',
+        columns: [
+          { icon: '🎟️', title: '1. Tự mua / ghép vé', items: ['Bấm › để bật tự dùng vé trong túi hoặc tự mua/ghép Áo Tàng Hình khi thiếu vé.'] },
+          { icon: '🏰', title: '2. Chạy phó bản hoàn chỉnh', items: ['Tự phá cầu, phá cổng thành, phá tượng pha lê và nhặt vũ khí thiên sứ.', 'Hỗ trợ chọn chế độ đánh nhanh hay chờ cuối giờ để tối ưu EXP.'] },
+          { icon: '✅', title: '3. Tự đánh dấu (Xong)', items: ['Hết lượt trong ngày sẽ hiện nhãn xanh "(Xong)" và không chen lịch Săn Boss nữa.'] }
+        ],
+        tip: 'Luôn tích Blood Castle mỗi ngày — đây là nguồn EXP nhanh nhất để đua cấp.'
+      },
+
+      devil_square: {
+        title: 'Devil Square › (Quảng Trường Quỷ — Farm EXP & Đồ)',
+        badge: 'Hoạt động',
+        summary: 'Tự động vào Quảng Trường Quỷ theo khung giờ, chọn góc đứng tối ưu để gom quái và ăn Boss cuối sóng.',
+        columns: [
+          { icon: '😈', title: '1. Báo danh & Vào sớm', items: ['Tự dịch chuyển về báo danh trước giờ đóng cổng, dùng vé phù hợp cấp độ nhân vật.'] },
+          { icon: '🔥', title: '2. Tối ưu điểm & EXP', items: ['Tự di chuyển giữa các đợt quái và tập trung hỏa lực vào Boss cuối sóng để lọt top điểm cao.'] },
+          { icon: '✅', title: '3. Tự nghỉ khi hết lượt', items: ['Hoàn tất đủ lượt ngày sẽ chuyển trạng thái "(Xong)" và quay lại Săn Boss/Train.'] }
+        ],
+        tip: 'Nên bật kèm Tự Dùng Vật Phẩm (bùa tăng EXP) nếu muốn tối đa kinh nghiệm trong Blood & Devil.'
+      },
+
+      chaos_castle: {
+        title: 'Chaos Castle › (Hỗn Nguyên Lâu — Sinh tồn săn Đồ Thần)',
+        badge: 'Hoạt động',
+        summary: 'Tự vào đấu trường sinh tồn Hỗn Nguyên Lâu, né bẫy sập sàn và chiến đấu với quái/người chơi để săn Đồ Thần và Ngọc.',
+        columns: [
+          { icon: '⚔️', title: '1. Sinh tồn & Né mép sàn', items: ['Tự di chuyển vào khu vực tâm an toàn khi mặt sàn thu hẹp dần, hạn chế bị đẩy rớt vực.'] },
+          { icon: '🎁', title: '2. Phần thưởng cao', items: ['Cơ hội nhận Trang bị Thần và Ngọc quý nếu đứng trụ tới cuối trận.'] }
+        ],
+        tip: 'Rất đáng bật cho acc có lực chiến khá hoặc khả năng trụ giao tranh tốt.'
+      },
+
+      boss_me_cung: {
+        title: 'Boss Mê Cung › (Săn Boss phó bản Mê Cung)',
+        badge: 'Hoạt động',
+        summary: 'Tự động vào Mê Cung, tìm đường qua các phòng tới vị trí Boss và tiêu diệt lấy phần thưởng hàng ngày.',
+        columns: [
+          { icon: '🧭', title: '1. Tự dẫn đường Mê Cung', items: ['Không cần dò tay từng cửa, Auto tự di chuyển tới tầng/phòng có Boss mục tiêu.'] },
+          { icon: '💎', title: '2. Quét sạch lượt ngày', items: ['Đánh xong tự nhặt đồ và đánh dấu "(Xong)" khi hết lượt.'] }
+        ],
+        tip: 'Nên tích chung với Blood Castle và Devil Square trong cấu hình Hoạt động ngày.'
+      },
+
+      boss_guild: {
+        title: 'Boss Guild › (Đánh Boss Bang Hội theo giờ)',
+        badge: 'Hoạt động',
+        summary: 'Tự động vào khu vực Boss Guild khi bang hội mở cổng để tích điểm cống hiến và nhận chia thưởng đấu giá Guild.',
+        columns: [
+          { icon: '🏰', title: '1. Đúng giờ mở cổng', items: ['Tự tạm ngưng việc khác để vào đánh Boss cùng anh em trong Guild.'] },
+          { icon: '💰', title: '2. Tích cống hiến & Đấu giá', items: ['Góp sát thương để nhận phần chia Coin từ phiên đấu giá sau khi diệt Boss.'] }
+        ],
+        tip: 'Nên tích nếu bang hội bạn mở Boss Guild cố định hàng ngày.'
+      },
+
+      rong_tan_cong: {
+        title: 'Rồng Tấn Công › (Săn Rồng Vàng / Sự kiện Rồng)',
+        badge: 'Hoạt động',
+        summary: 'Tự động săn tìm Rồng xuất hiện theo đợt trên các map, hỗ trợ dịch chuyển nhanh và tự mua lượt nếu bật tùy chọn.',
+        columns: [
+          { icon: '🐉', title: '1. Quét nhanh điểm xuất hiện', items: ['Tự kiểm tra map/kênh có Rồng và chạy thẳng tới mục tiêu.', 'Bấm › để bật "Dịch chuyển nhanh" giúp giành Rồng trước người khác.'] },
+          { icon: '🎁', title: '2. Nguồn Hộp Kundun & Ngọc', items: ['Rơi nhiều Hộp/Ngọc giá trị, rất thích hợp cho cả acc chính lẫn acc phụ.'] }
+        ],
+        tip: 'Tích thêm "Dịch chuyển nhanh" bên trong mục Rồng Tấn Công để tăng tỷ lệ ăn được Rồng.'
+      },
+
+      cry_wolf: {
+        title: 'Cry Wolf › (Pháo Đài Sói — Thủ thành liên server)',
+        badge: 'Hoạt động',
+        summary: 'Tự tham gia sự kiện bảo vệ Tượng Sói tại Cry Wolf theo khung giờ cố định.',
+        columns: [
+          { icon: '🐺', title: '1. Tham gia thủ thành', items: ['Tự di chuyển tới vị trí phòng thủ và đánh quái/Boss tấn công Pháo Đài.'] },
+          { icon: '🏆', title: '2. Thưởng toàn server', items: ['Hoàn thành sự kiện nhận nhiều tài nguyên nâng cấp quý.'] }
+        ],
+        tip: 'Bật vào các ngày có lịch mở Cry Wolf để không bị quên giờ.'
+      },
+
+      pvp_3v3: {
+        title: '3v3 Liên SV › (Đấu trường tổ đội 3v3 Liên Server)',
+        badge: 'Hoạt động',
+        summary: 'Tự động ghép trận 3v3 Liên Server, vào đấu trường chiến đấu đủ số trận nhận thưởng mốc điểm mỗi ngày.',
+        columns: [
+          { icon: '🥊', title: '1. Tự ghép trận & Đánh', items: ['Tự bấm tìm trận, xác nhận vào phòng và tung bộ Skill PK.', 'Hết trận tự nhận thưởng và ghép tiếp cho tới khi đủ mốc ngày.'] },
+          { icon: '🏅', title: '2. Tích điểm đổi đồ', items: ['Duy trì rank và điểm danh vọng đều đặn mà không cần ngồi canh máy.'] }
+        ],
+        tip: 'Bật kèm Skill PK (3) và Hit & Run để tăng tỷ lệ thắng trong 3v3.'
+      },
+
+      chu_than_xt: {
+        title: 'Chư Thần XT › (Chư Thần Xuất Thế)',
+        badge: 'Hoạt động',
+        summary: 'Tự tham gia sự kiện Chư Thần Xuất Thế theo khung giờ mở cổng để đánh Boss và nhận thưởng.',
+        columns: [
+          { icon: '⚡', title: '1. Vào sự kiện đúng giờ', items: ['Tự động rời bãi farm để vào bản đồ sự kiện ngay khi mở cổng.'] },
+          { icon: '🎁', title: '2. Săn điểm & Vật phẩm hiếm', items: ['Tập trung đánh mục tiêu sự kiện và nhận thưởng tổng kết.'] }
+        ],
+        tip: 'Kiểm tra khung giờ mở cổng của server bạn để kết hợp với Ưu tiên HĐ.'
+      },
+
+      chu_than_chien: {
+        title: 'Chư Thần Chiến › (Chiến trường Chư Thần)',
+        badge: 'Hoạt động',
+        summary: 'Tự động tham gia chiến trường PvP quy mô lớn Chư Thần Chiến để tích điểm công trạng.',
+        columns: [
+          { icon: '🔥', title: '1. Đánh chiến trường tự động', items: ['Tự di chuyển vào vùng giao tranh, hỗ trợ đồng minh và đánh mục tiêu địch.'] },
+          { icon: '🛡️', title: '2. Tích điểm nhận thưởng', items: ['Hoàn thành các mốc thưởng tham gia ngay cả khi bận không cầm tay được.'] }
+        ],
+        tip: 'Nên bật Hồi sinh tự động và Skill PK trước giờ chiến trường.'
+      },
+
+      cong_thanh_chien: {
+        title: 'Công Thành Chiến › (Chiến trường Bang Hội)',
+        badge: 'Hoạt động',
+        summary: 'Hỗ trợ tự động vào bản đồ Công Thành Chiến cùng bang hội, di chuyển theo khu vực giao tranh và tự hồi sinh quay lại.',
+        columns: [
+          { icon: '👑', title: '1. Đồng hành cùng Bang Hội', items: ['Tự vào đúng giờ Công Thành Chiến, bám đội hình tấn công hoặc giữ trụ.'] },
+          { icon: '⚔️', title: '2. Giữ quân số liên tục', items: ['Tự hồi sinh và quay lại điểm nóng giúp bang hội duy trì áp lực.'] }
+        ],
+        tip: 'Đảm bảo đã bật "Né Guild/Đội" trong Hỗ trợ & PK trước khi vào Công Thành.'
+      },
+
+      thu_thach_quinton: {
+        title: 'Thử Thách Quinton › (Leo tầng / Đánh Boss Quinton)',
+        badge: 'Hoạt động',
+        summary: 'Tự động khiêu chiến phụ bản Thử Thách Quinton để kiếm nguyên liệu nâng cấp nhân vật.',
+        columns: [
+          { icon: '🗿', title: '1. Tự khiêu chiến liên tục', items: ['Tự vào ải, đánh hết quái/Boss và nhận quà hoàn thành.'] },
+          { icon: '📈', title: '2. Tối ưu tài nguyên ngày', items: ['Không bỏ sót lượt miễn phí mỗi ngày.'] }
+        ],
+        tip: 'Bật sau khi đã nâng lực chiến để qua được tầng cao hơn.'
+      },
+
+      thu_thach_jade: {
+        title: 'Thử Thách Jade › (Phụ bản Thử Thách Jade)',
+        badge: 'Hoạt động',
+        summary: 'Tự động chạy lượt Thử Thách Jade hàng ngày để gom vật phẩm cường hóa và điểm thưởng.',
+        columns: [
+          { icon: '💠', title: '1. Dọn lượt nhanh', items: ['Tự báo danh, đánh mục tiêu và thoát ra tiếp tục lịch Auto khác khi xong.'] },
+          { icon: '✅', title: '2. Không tốn công canh', items: ['Chạy xen kẽ gọn gàng giữa các đợt chờ Boss hồi sinh.'] }
+        ],
+        tip: 'Kết hợp tích cả Quinton và Jade khi chạy cấu hình Hoạt động ngày.'
+      },
+
+      // UTILITIES (14)
+      tu_pt: {
+        title: 'Tự PT & Vào nhóm › (Quản lý tổ đội tự động)',
+        badge: 'Tiện ích',
+        summary: 'Tự động tạo nhóm, mời thành viên trong danh sách hoặc tự động bấm Đồng ý khi được mời PT.',
+        columns: [
+          { icon: '👥', title: '1. Tự tạo & Mời PT', items: ['Bấm › để cấu hình danh sách thành viên cố định hoặc tự nhận lời mời từ bạn bè/Guild.'] },
+          { icon: '🤝', title: '2. Kết hợp PT chia nhóm (V49)', items: ['Khi bật "PT chia nhóm" trong ⚙ Săn Boss, hệ thống dùng ngay cơ chế này để acc đầu tự mời và acc sau tự nhận PT 100% tự động.'] }
+        ],
+        tip: 'Luôn để bật nếu bạn chơi nhiều acc hoặc hay đi săn Boss theo cặp.'
+      },
+
+      tu_dung_vp: {
+        title: 'Tự Dùng Vật Phẩm › (Tự mở rương, ăn bùa & vật phẩm)',
+        badge: 'Tiện ích',
+        summary: 'Tự động mở hộp quà, dùng thuốc EXP, dùng thẻ điểm/tài nguyên rơi trong rương theo danh sách đã chọn.',
+        columns: [
+          { icon: '🎁', title: '1. Mở hộp & Ăn tài nguyên', items: ['Bấm › để chọn loại vật phẩm được phép dùng tự động (Hộp quà, Đá tinh luyện, Vé...).'] },
+          { icon: '🎒', title: '2. Giảm đầy túi đồ', items: ['Tự tiêu thụ vật phẩm cộng dồn giúp rương luôn trống cho đồ Boss.'] }
+        ],
+        tip: 'Kiểm tra kỹ danh sách tích chọn bên trong để tránh mở nhầm hộp bạn muốn giữ lại.'
+      },
+
+      ra_trang_bi: {
+        title: 'Rã Trang Bị › (Tự phân giải đồ rác lấy nguyên liệu)',
+        badge: 'Tiện ích',
+        summary: 'Tự động rã các trang bị phẩm chất thấp không dùng tới thành nguyên liệu nâng cấp, giữ rương luôn trống khi treo máy dài.',
+        columns: [
+          { icon: '♻️', title: '1. Lọc theo phẩm chất & Bậc', items: ['Bấm › để chọn rã đồ Thường, Trác Việt bậc thấp hoặc giữ lại đồ có dòng VIP (May mắn, 2 dòng...).'] },
+          { icon: '🛡️', title: '2. Bảo vệ đồ ngon', items: ['Không bao giờ rã trang bị đang mặc hoặc đồ đạt tiêu chuẩn giữ lại/bán chợ.'] }
+        ],
+        tip: 'Bắt buộc nên bật khi treo Train đêm hoặc Săn Boss liên tục nhiều giờ.'
+      },
+
+      tu_ban_cho: {
+        title: 'Tự Bán Chợ › (Treo bán vật phẩm tự động)',
+        badge: 'Tiện ích',
+        summary: 'Tự động đưa các trang bị, Ngọc hoặc vật phẩm đạt chuẩn lên Chợ giao dịch với mức giá đã thiết lập.',
+        columns: [
+          { icon: '🏪', title: '1. Treo bán theo luật giá', items: ['Bấm › để chọn loại vật phẩm được treo bán và cách đặt giá (giá sàn, giá mặc định).'] },
+          { icon: '💰', title: '2. Tự thu tiền & Quay vòng', items: ['Kết hợp với "Nhận & Xóa Thư" và "Gom Coin" tạo thành vòng farm Coin hoàn toàn tự động.'] }
+        ],
+        tip: 'Rất hiệu quả cho dàn acc phụ cày Boss kiếm Coin bán chợ.'
+      },
+
+      tu_dong_chat: {
+        title: 'Tự Động Chat › (Rao mua bán / Tuyển thành viên)',
+        badge: 'Tiện ích',
+        summary: 'Tự động gửi tin nhắn theo nội dung và chu kỳ thời gian cài sẵn lên kênh Thế Giới, Guild hoặc Khu vực.',
+        columns: [
+          { icon: '💬', title: '1. Soạn nội dung & Chu kỳ', items: ['Bấm › để nhập câu rao, chọn kênh chat và đặt khoảng cách giây/phút giữa mỗi lần gửi.'] },
+          { icon: '⏳', title: '2. Tránh spam bị khóa chat', items: ['Nên đặt chu kỳ hợp lý (từ 60–180 giây) để tránh bị hệ thống game giới hạn.'] }
+        ],
+        tip: 'Dùng khi cần rao bán đồ hiếm hoặc tuyển người vào Guild mà không phải gõ tay.'
+      },
+
+      tu_dau_gia: {
+        title: 'Tự Đấu Giá › (Tự đặt giá / Săn vật phẩm Đấu Giá)',
+        badge: 'Tiện ích',
+        summary: 'Hỗ trợ theo dõi và tự đặt giá cho các vật phẩm mục tiêu trong phiên Đấu Giá Guild hoặc Đấu Giá Thế Giới.',
+        columns: [
+          { icon: '🔨', title: '1. Giới hạn giá trần', items: ['Bấm › để chọn vật phẩm cần mua và đặt mức giá tối đa không vượt quá.'] },
+          { icon: '⏱️', title: '2. Không lo lỡ phiên', items: ['Tự động canh phiên đấu giá ngay cả khi bạn đang bận.'] }
+        ],
+        tip: 'Luôn kiểm tra kỹ mức giá trần trước khi bật để không bị tiêu hụt Coin ngoài ý muốn.'
+      },
+
+      thien_than_ac_quy: {
+        title: 'Thiên Thần/Ác Quỷ › (Tự đeo & Bảo trì Tiểu Thiên Thần / Tiểu Ác Quỷ)',
+        badge: 'Tiện ích',
+        summary: 'Tự động kiểm tra độ bền hoặc tự đeo lại Tiểu Thiên Thần (tăng thủ/EXP) hoặc Tiểu Ác Quỷ (tăng công) khi hết hạn.',
+        columns: [
+          { icon: '👼', title: '1. Duy trì Buff liên tục', items: ['Bấm › để ưu tiên đeo Tiểu Ác Quỷ khi Săn Boss hoặc Tiểu Thiên Thần khi Train bãi mạnh.'] },
+          { icon: '🔄', title: '2. Tự thay thế khi hết', items: ['Tự lấy con mới trong túi đeo lên để không bị tụt sát thương lúc treo máy.'] }
+        ],
+        tip: 'Nên bật để giữ ổn định tốc độ ăn Boss và lượng EXP nhận được.'
+      },
+
+      cuong_hoa_ts: {
+        title: 'Cường Hóa & TS › (Cường hóa trang bị & Chuyển sinh)',
+        badge: 'Tiện ích',
+        summary: 'Hỗ trợ tự động cường hóa trang bị lên mốc chỉ định và thực hiện các bước Chuyển Sinh khi đủ điều kiện.',
+        columns: [
+          { icon: '⚒️', title: '1. Nâng lực chiến tự động', items: ['Bấm › để chọn mức cường hóa mục tiêu và nguồn đá sử dụng.'] },
+          { icon: '🌟', title: '2. Chuyển sinh kịp thời', items: ['Giúp acc cày cấp không bị kẹt trần level khi treo qua đêm.'] }
+        ],
+        tip: 'Nên tắt trên acc chính nếu bạn muốn tự tay căn tài nguyên cường hóa.'
+      },
+
+      ghep_vat_pham: {
+        title: 'Ghép Vật Phẩm › (Tự ghép nguyên liệu định kỳ)',
+        badge: 'Tiện ích',
+        summary: 'Tự động ghép vé phụ bản, đá hoặc mảnh nguyên liệu trong túi thành phẩm hoàn chỉnh khi đủ số lượng.',
+        columns: [
+          { icon: '🧩', title: '1. Dọn mảnh lẻ trong túi', items: ['Gom các mảnh vé Blood/Devil hoặc đá bậc thấp thành bậc cao hơn.'] },
+          { icon: '⚡', title: '2. Chạy lúc rảnh', items: ['Chỉ thực hiện khi không đang giao tranh Boss/PK để tránh gián đoạn.'] }
+        ],
+        tip: 'Phù hợp bật nếu bạn tích Blood Castle và Devil Square chạy tự động hàng ngày.'
+      },
+
+      nhan_xoa_thu: {
+        title: 'Nhận & Xóa Thư (Tự nhận đính kèm & dọn hộp thư)',
+        badge: 'Tiện ích',
+        summary: 'Tự động mở hộp thư, bấm nhận toàn bộ vật phẩm/Coin bán chợ đính kèm và xóa thư trống đã đọc.',
+        columns: [
+          { icon: '✉️', title: '1. Không bao giờ đầy hòm thư', items: ['Tránh tình trạng đầy thư làm mất quà sự kiện hoặc tiền bán chợ gửi về.'] },
+          { icon: '💰', title: '2. Thu hồi Coin tự động', items: ['Thu tiền bán chợ đều đặn về túi ngay sau khi có người mua.'] }
+        ],
+        tip: 'Nên bật mặc định cho mọi tài khoản.'
+      },
+
+      tu_mac_do: {
+        title: 'Tự Mặc Đồ mạnh hơn (Tự nâng cấp trang bị nhặt được)',
+        badge: 'Tiện ích',
+        summary: 'Mỗi khi nhặt hoặc nhận được trang bị có điểm lực chiến cao hơn món đang đeo, nhân vật sẽ tự động mặc vào ngay.',
+        columns: [
+          { icon: '🛡️', title: '1. Tăng lực chiến liên tục', items: ['Rất tiện cho giai đoạn đầu và giữa game hoặc dàn acc phụ tự phát triển.'] },
+          { icon: '⚠️', title: '2. Lưu ý cho acc build chuẩn', items: ['Nếu acc chính đang mặc bộ đồ kích dòng riêng (Set Thần/PK), bạn có thể tắt để tránh bị thay nhầm món lẻ lực chiến cao hơn nhưng mất kích bộ.'] }
+        ],
+        tip: 'Bật cho acc mới và acc phụ; acc chính đồ VIP nên cân nhắc tắt khi đã đủ bộ.'
+      },
+
+      tu_cong_diem: {
+        title: 'Tự Cộng Điểm (Tự phân bổ điểm tiềm năng khi lên cấp)',
+        badge: 'Tiện ích',
+        summary: 'Tự động cộng điểm Sức mạnh / Nhanh nhẹn / Thể lực / Năng lượng theo tỷ lệ đề xuất của phái mỗi khi nhân vật lên cấp.',
+        columns: [
+          { icon: '📊', title: '1. Tối ưu sức mạnh ngay lập tức', items: ['Không bị dư hàng trăm điểm chưa cộng khi treo Train lên nhiều cấp liên tục.'] },
+          { icon: '⚡', title: '2. Đủ điểm mặc đồ mới', items: ['Giúp nhân vật đủ chỉ số để Tự Mặc Đồ mạnh hơn hoạt động trơn tru.'] }
+        ],
+        tip: 'Luôn hữu ích cho các acc đang trong giai đoạn cày cấp nhanh.'
+      },
+
+      tu_cuoi_thu: {
+        title: 'Tự Cưỡi Thú (Tự gọi thú cưỡi di chuyển 0ms)',
+        badge: 'Tiện ích',
+        version: 'Cập nhật V47',
+        summary: 'Tự động kiểm tra và triệu hồi thú cưỡi ngay khi chạy ngoài vùng an toàn để tăng tối đa tốc độ di chuyển săn Boss.',
+        columns: [
+          { icon: '🐎', title: '1. Siêu nhẹ 0ms (V47)', items: ['Đọc thẳng trạng thái cưỡi thú trong bộ nhớ RAM và tự ngủ 5 giây khi đang cưỡi.', 'Bỏ qua kiểm tra vùng an toàn lặp lại khi đứng yên, giảm mạnh độ trễ tick xuống ~25–30ms.'] },
+          { icon: '🏃', title: '2. Tăng tốc chạy Boss', items: ['Vừa rời thành là tự lên thú ngay, giúp tới bãi Boss sớm hơn đối thủ.'] }
+        ],
+        tip: 'Từ bản V47 tính năng này đã cực nhẹ (0ms) — khuyên bật mặc định trên mọi giả lập.'
+      },
+
+      nhan_qua: {
+        title: 'Nhận Quà › (Tự điểm danh & Nhận quà hoạt động)',
+        badge: 'Tiện ích',
+        summary: 'Tự động nhận quà điểm danh hàng ngày, quà online, quà năng động và các mốc phúc lợi miễn phí trong game.',
+        columns: [
+          { icon: '🎀', title: '1. Gom sạch phúc lợi miễn phí', items: ['Bấm › để chọn các mục quà muốn tự nhận (Online, Năng động, Phúc lợi, Thành tựu).'] },
+          { icon: '⏰', title: '2. Tiết kiệm thời gian nhiều acc', items: ['Rất giá trị khi quản lý từ 3–10 acc mà không muốn bấm chấm đỏ trên từng cửa sổ.'] }
+        ],
+        tip: 'Bật mặc định để không bỏ sót tài nguyên miễn phí mỗi ngày.'
+      }
+    };
+
+      let activeTab = 'act';
+      let selectedId = 'san_boss';
+      let activePreset = null;
+
+      const tabAct = document.getElementById('pkaTabAct');
+      const tabUtil = document.getElementById('pkaTabUtil');
+      const tabGrid = document.getElementById('pkaTabGrid');
+      const badgeEl = document.getElementById('pkaBadge');
+      const verEl = document.getElementById('pkaVerBadge');
+      const titleEl = document.getElementById('pkaTitle');
+      const sumEl = document.getElementById('pkaSummary');
+      const colsEl = document.getElementById('pkaCols');
+      const tipEl = document.getElementById('pkaTip');
+      const subToggle = document.getElementById('pkaSubToggle');
+      const subBox = document.getElementById('pkaSubBox');
+      const subClose = document.getElementById('pkaSubClose');
+      const searchInput = document.getElementById('pkaSearchInput');
+      const searchClear = document.getElementById('pkaSearchClear');
+      const searchDd = document.getElementById('pkaSearchDd');
+      const presetBanner = document.getElementById('pkaPresetBanner');
+      const clearPresetBtn = document.getElementById('pkaClearPreset');
+
+      function applyHighlights() {
+        document.querySelectorAll('#huong-dan-tuong-tac [data-id]').forEach(function (el) {
+          const id = el.getAttribute('data-id');
+          el.classList.toggle('pka-selected', id === selectedId);
+          const isHit = activePreset && PRESETS[activePreset].ids.includes(id);
+          el.classList.toggle('pka-preset-hit', Boolean(isHit && id !== selectedId));
+        });
+      }
+
+      function renderTabGrid() {
+        const list = activeTab === 'act' ? ACTIVITIES : UTILITIES;
+        tabAct.classList.toggle('active', activeTab === 'act');
+        tabUtil.classList.toggle('active', activeTab === 'util');
+        tabGrid.innerHTML = list.map(function (item) {
+          const rowCls = item.on ? 'pka-on' : 'pka-off';
+          const chkCls = item.on ? 'pka-chk-on' : 'pka-chk-off';
+          const doneTag = item.done ? '<span style="color:#86efac;margin-left:4px;">(Xong)</span>' : '';
+          const arr = item.hasSub ? '<span style="opacity:0.75;margin-left:4px;">›</span>' : '';
+          return '<button type="button" data-id="' + item.id + '" class="pka-b pka-item ' + rowCls + '">' +
+            '<span class="pka-chk ' + chkCls + '">✓</span>' +
+            '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + item.label + doneTag + arr + '</span>' +
+            '</button>';
+        }).join('');
+        applyHighlights();
+      }
+
+      function renderDetail(id, focusCol) {
+        const data = GUIDES[id];
+        if (!data) return;
+        selectedId = id;
+        if (ACTIVITIES.some(function (a) { return a.id === id; }) && activeTab !== 'act') {
+          activeTab = 'act';
+          renderTabGrid();
+        } else if (UTILITIES.some(function (u) { return u.id === id; }) && activeTab !== 'util') {
+          activeTab = 'util';
+          renderTabGrid();
+        } else {
+          applyHighlights();
+        }
+
+        badgeEl.textContent = data.badge;
+        if (data.version) {
+          verEl.textContent = data.version;
+          verEl.classList.add('show');
+        } else {
+          verEl.classList.remove('show');
+        }
+        titleEl.textContent = data.title;
+        sumEl.textContent = data.summary;
+
+        if (data.hasSubPreview) {
+          subToggle.classList.add('show');
+        } else {
+          subToggle.classList.remove('show');
+          subBox.classList.remove('show');
+          subToggle.textContent = '👁 Xem mô phỏng bảng ⚙ Săn Boss';
+        }
+
+        const n = data.columns.length;
+        colsEl.className = 'pka-cols pka-cols-' + (n >= 4 ? 4 : n);
+        colsEl.innerHTML = data.columns.map(function (c, idx) {
+          const foc = focusCol === idx ? ' focused' : '';
+          return '<article data-col-idx="' + idx + '" class="pka-card' + foc + '">' +
+            '<div class="pka-card-h"><span>' + c.icon + '</span><span>' + c.title + '</span></div>' +
+            '<ul>' + c.items.map(function (li) {
+              return '<li><span class="pka-dot">•</span><span>' + li + '</span></li>';
+            }).join('') + '</ul>' +
+            '</article>';
+        }).join('');
+
+        tipEl.innerHTML = '💡 <strong>Mẹo nhanh:</strong> ' + data.tip;
+      }
+
+      tabAct.addEventListener('click', function () { activeTab = 'act'; renderTabGrid(); });
+      tabUtil.addEventListener('click', function () { activeTab = 'util'; renderTabGrid(); });
+
+      document.getElementById('huong-dan-tuong-tac').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-id]');
+        if (btn) {
+          const id = btn.getAttribute('data-id');
+          if (GUIDES[id]) {
+            renderDetail(id);
+            if (window.innerWidth < 860) {
+              document.getElementById('pkaDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
+          return;
+        }
+        const hs = e.target.closest('[data-focus-col]');
+        if (hs) {
+          const idx = Number(hs.getAttribute('data-focus-col'));
+          renderDetail('san_boss', idx);
+          const card = colsEl.querySelector('[data-col-idx="' + idx + '"]');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      subToggle.addEventListener('click', function () {
+        const open = subBox.classList.toggle('show');
+        subToggle.textContent = open ? '🙈 Ẩn mô phỏng bảng ⚙ Săn Boss' : '👁 Xem mô phỏng bảng ⚙ Săn Boss';
+      });
+      subClose.addEventListener('click', function () {
+        subBox.classList.remove('show');
+        subToggle.textContent = '👁 Xem mô phỏng bảng ⚙ Săn Boss';
+      });
+
+      document.querySelectorAll('.pka-preset-btn[data-preset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const key = b.getAttribute('data-preset');
+          activePreset = key;
+          const p = PRESETS[key];
+          activeTab = p.tab;
+          renderTabGrid();
+          renderDetail(p.focus);
+          presetBanner.innerHTML = p.text;
+          presetBanner.classList.add('show');
+          clearPresetBtn.classList.add('show');
+        });
+      });
+      clearPresetBtn.addEventListener('click', function () {
+        activePreset = null;
+        presetBanner.classList.remove('show');
+        clearPresetBtn.classList.remove('show');
+        applyHighlights();
+      });
+
+      function normVN(s) {
+        return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+      }
+      function runSearch() {
+        const q = searchInput.value.trim();
+        searchClear.classList.toggle('show', Boolean(q));
+        if (!q) { searchDd.classList.remove('show'); searchDd.innerHTML = ''; return; }
+        const nq = normVN(q);
+        const hits = Object.entries(GUIDES).filter(function (kv) {
+          const g = kv[1];
+          const hay = normVN(g.title + ' ' + g.summary + ' ' + g.badge + ' ' + g.columns.map(function (c) { return c.title + ' ' + c.items.join(' '); }).join(' '));
+          return hay.includes(nq);
+        }).slice(0, 8);
+        if (!hits.length) {
+          searchDd.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#94a3b8;">Không tìm thấy mục nào khớp.</div>';
+        } else {
+          searchDd.innerHTML = hits.map(function (kv) {
+            return '<button type="button" data-sid="' + kv[0] + '" class="pka-search-item">' +
+              '<div><div class="pka-search-t">' + kv[1].title + '</div><div class="pka-search-s">' + kv[1].summary.slice(0, 90) + '...</div></div>' +
+              '<span class="pka-search-b">' + kv[1].badge + '</span></button>';
+          }).join('');
+        }
+        searchDd.classList.add('show');
+      }
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) runSearch(); });
+      searchClear.addEventListener('click', function () { searchInput.value = ''; runSearch(); searchInput.focus(); });
+      searchDd.addEventListener('click', function (e) {
+        const it = e.target.closest('[data-sid]');
+        if (!it) return;
+        renderDetail(it.getAttribute('data-sid'));
+        searchDd.classList.remove('show');
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.pka-search-wrap')) searchDd.classList.remove('show');
+      });
+
+      renderTabGrid();
+      renderDetail('san_boss');
     })();
   </script>
 </body>
