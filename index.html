@@ -1810,42 +1810,7 @@
         selectedId = id;
         if (ACTIVITIES.some(function (a) { return a.id === id; }) && activeTab !== 'act') {
           activeTab = 'act';
-          const mainTabVideo = document.getElementById('pkaMainTabVideo');
-      const mainTabGuide = document.getElementById('pkaMainTabGuide');
-      const paneVideo = document.getElementById('pkaPaneVideo');
-      const paneGuide = document.getElementById('pkaPaneGuide');
-      const videoPlayer = document.getElementById('pkaVideoPlayer');
-      const jumpToGuide = document.getElementById('pkaJumpToGuide');
-
-      function setMainTab(tab) {
-        const isVideo = (tab === 'video');
-        mainTabVideo.classList.toggle('active', isVideo);
-        mainTabGuide.classList.toggle('active', !isVideo);
-        mainTabVideo.setAttribute('aria-selected', isVideo ? 'true' : 'false');
-        mainTabGuide.setAttribute('aria-selected', !isVideo ? 'true' : 'false');
-        paneVideo.classList.toggle('active', isVideo);
-        paneGuide.classList.toggle('active', !isVideo);
-        if (!isVideo && videoPlayer && !videoPlayer.paused) {
-          try { videoPlayer.pause(); } catch (_) {}
-        }
-      }
-      mainTabVideo.addEventListener('click', function () { setMainTab('video'); });
-      mainTabGuide.addEventListener('click', function () { setMainTab('guide'); });
-      if (jumpToGuide) {
-        jumpToGuide.addEventListener('click', function () { setMainTab('guide'); });
-      }
-      document.querySelectorAll('.pka-chap-btn[data-seek]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (!videoPlayer) return;
-          const sec = Number(b.getAttribute('data-seek')) || 0;
-          try {
-            videoPlayer.currentTime = sec;
-            videoPlayer.play();
-          } catch (_) {}
-        });
-      });
-
-      renderTabGrid();
+          renderTabGrid();
         } else if (UTILITIES.some(function (u) { return u.id === id; }) && activeTab !== 'util') {
           activeTab = 'util';
           renderTabGrid();
@@ -1991,6 +1956,47 @@
       });
       document.addEventListener('click', function (e) {
         if (!e.target.closest('.pka-search-wrap')) searchDd.classList.remove('show');
+      });
+
+      // [FIX_MAIN_TAB_TOPLEVEL_V1]
+      const mainTabVideo = document.getElementById('pkaMainTabVideo');
+      const mainTabGuide = document.getElementById('pkaMainTabGuide');
+      const paneVideo = document.getElementById('pkaPaneVideo');
+      const paneGuide = document.getElementById('pkaPaneGuide');
+      const videoPlayer = document.getElementById('pkaVideoPlayer');
+      const jumpToGuide = document.getElementById('pkaJumpToGuide');
+
+      function setMainTab(tab) {
+        if (!mainTabVideo || !mainTabGuide || !paneVideo || !paneGuide) return;
+        const isVideo = (tab === 'video');
+        mainTabVideo.classList.toggle('active', isVideo);
+        mainTabGuide.classList.toggle('active', !isVideo);
+        mainTabVideo.setAttribute('aria-selected', isVideo ? 'true' : 'false');
+        mainTabGuide.setAttribute('aria-selected', !isVideo ? 'true' : 'false');
+        paneVideo.classList.toggle('active', isVideo);
+        paneGuide.classList.toggle('active', !isVideo);
+        if (!isVideo && videoPlayer && !videoPlayer.paused) {
+          try { videoPlayer.pause(); } catch (_) {}
+        }
+      }
+      if (mainTabVideo) {
+        mainTabVideo.addEventListener('click', function () { setMainTab('video'); });
+      }
+      if (mainTabGuide) {
+        mainTabGuide.addEventListener('click', function () { setMainTab('guide'); });
+      }
+      if (jumpToGuide) {
+        jumpToGuide.addEventListener('click', function () { setMainTab('guide'); });
+      }
+      document.querySelectorAll('.pka-chap-btn[data-seek]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!videoPlayer) return;
+          const sec = Number(b.getAttribute('data-seek')) || 0;
+          try {
+            videoPlayer.currentTime = sec;
+            videoPlayer.play();
+          } catch (_) {}
+        });
       });
 
       renderTabGrid();
