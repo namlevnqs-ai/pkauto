@@ -572,6 +572,171 @@
       background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.48);
     }
     .pka-switch-guide-btn:hover { background: rgba(16,185,129,0.3); color: #fff; }
+  
+    /* PKAUTO_APK_CARD_ZALO_V1 */
+    .apk-card {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-radius: 14px;
+      padding: 16px 14px 14px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .apk-card .title { font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .apk-card .desc { font-size: 12px; opacity: 0.92; line-height: 1.35; }
+    .apk-link-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .apk-dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      box-sizing: border-box;
+    }
+    .apk-dl-btn:active { transform: scale(0.98); }
+    .apk-dl-btn.primary {
+      background: #ffffff;
+      color: #14532d;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+    .apk-dl-btn.backup {
+      background: rgba(5, 46, 22, 0.42);
+      color: #ecfdf5;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .apk-card-note {
+      font-size: 11px;
+      color: rgba(236, 253, 245, 0.88);
+      margin-top: 2px;
+    }
+    .pka-inapp-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pka-inapp-mask.open { display: flex; }
+    .pka-inapp-arrow {
+      position: fixed;
+      top: 10px;
+      right: 14px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.45);
+      animation: pkaBounceTop 1.1s ease-in-out infinite;
+    }
+    @keyframes pkaBounceTop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .pka-inapp-box {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+    .pka-inapp-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #4ade80;
+      margin: 0 0 8px;
+    }
+    .pka-inapp-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 0 0 12px;
+    }
+    .pka-inapp-steps {
+      background: rgba(30, 41, 59, 0.78);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin: 0 0 14px;
+    }
+    .pka-inapp-steps b { color: #fde047; }
+    .pka-inapp-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pka-inapp-chrome {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .pka-inapp-close {
+      width: 100%;
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pka-autodl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 99998;
+      background: #14532d;
+      color: #ecfdf5;
+      border: 1px solid #4ade80;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -586,13 +751,17 @@
 
       <div class="dl-grid">
         <div class="apk-downloads">
-          <a class="btn btn-apk" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">
+          <!-- PKAUTO_APK_CARD_HTML_V1 -->
+          <div class="apk-card">
             <span class="title">📱 Tải Bản Android (.APK)</span>
             <span class="desc">Cài trực tiếp trên ĐT • Có sẵn Menu nổi</span>
             <span class="ver-tag" id="ver_apk">Cập nhật: 03/12 17:12</span>
-          </a>
-          <a class="apk-fallback" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">Tải lỗi? Thử link dự phòng qua Worker</a>
-          <span class="apk-fallback-note">Cùng file APK, không cần giải nén.</span>
+            <div class="apk-link-list">
+              <a class="apk-dl-btn primary" id="apkLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">⬇️ Link tải 1 (Chính)</a>
+              <a class="apk-dl-btn backup" id="apkLinkBackup" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">⬇️ Link tải 2 (Dự phòng)</a>
+            </div>
+            <span class="apk-card-note">Cùng file APK, cài thẳng không cần giải nén.</span>
+          </div>
         </div>
         <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
           <span class="title">🍎 Tải Bản iPhone / iPad (.IPA)</span>
@@ -2002,5 +2171,133 @@
       renderTabGrid();
     })();
   </script>
+
+  <div class="pka-inapp-mask" id="pkaInAppMask" role="dialog" aria-modal="true" aria-labelledby="pkaInAppTitle">
+    <div class="pka-inapp-arrow">Bấm ⋮ góc trên phải ↗</div>
+    <div class="pka-inapp-box">
+      <div class="pka-inapp-title" id="pkaInAppTitle">Mở bằng trình duyệt để tải APK</div>
+      <p class="pka-inapp-desc">Trình duyệt tích hợp của Zalo / Facebook chặn tải trực tiếp file <b>.APK</b> nên sẽ báo lỗi không hỗ trợ.</p>
+      <div class="pka-inapp-steps">
+        1. Bấm nút <b>Mở bằng Chrome ngay</b> bên dưới.<br>
+        2. Nếu máy không tự chuyển, bấm dấu <b>⋮</b> (góc trên bên phải) → chọn <b>Mở bằng trình duyệt</b>.<br>
+        <i>Vừa sang trình duyệt là file APK sẽ tự động tải luôn!</i>
+      </div>
+      <div class="pka-inapp-actions">
+        <a class="pka-inapp-chrome" id="pkaOpenChromeBtn" href="#">🌐 Mở bằng Chrome ngay</a>
+        <button type="button" class="pka-inapp-close" id="pkaCloseInAppBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // [PKAUTO_INAPP_AUTODL_V1]
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isInApp = isAndroid && /(Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|BytedanceWebview|Musical_ly|TikTok|Line\/|MicroMessenger|wv)/i.test(ua);
+
+      var mask = document.getElementById('pkaInAppMask');
+      var openChromeBtn = document.getElementById('pkaOpenChromeBtn');
+      var closeBtn = document.getElementById('pkaCloseInAppBtn');
+      var link1 = document.getElementById('apkLinkPrimary');
+      var link2 = document.getElementById('apkLinkBackup');
+
+      function buildPageUrlWithFlag(flagVal) {
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('autodl', flagVal);
+          return u.toString();
+        } catch (e) {
+          var base = window.location.href.split('?')[0].split('#')[0];
+          return base + '?autodl=' + encodeURIComponent(flagVal);
+        }
+      }
+
+      function buildChromeIntent(httpsUrl) {
+        var stripped = httpsUrl.replace(/^https?:\/\//i, '');
+        return 'intent://' + stripped + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(httpsUrl) + ';end';
+      }
+
+      function showInAppModal(pageUrl) {
+        if (openChromeBtn) {
+          openChromeBtn.setAttribute('href', buildChromeIntent(pageUrl));
+        }
+        if (mask) {
+          mask.classList.add('open');
+        }
+      }
+
+      function hideInAppModal() {
+        if (mask) {
+          mask.classList.remove('open');
+        }
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', hideInAppModal);
+      }
+      if (mask) {
+        mask.addEventListener('click', function (ev) {
+          if (ev.target === mask) hideInAppModal();
+        });
+      }
+
+      function handleInAppDownloadClick(ev, flagVal) {
+        if (!isInApp) return;
+        ev.preventDefault();
+        var pageUrl = buildPageUrlWithFlag(flagVal);
+        try {
+          window.history.replaceState(null, '', pageUrl);
+        } catch (e) {}
+        var intentUrl = buildChromeIntent(pageUrl);
+        if (openChromeBtn) {
+          openChromeBtn.setAttribute('href', intentUrl);
+        }
+        try {
+          window.location.href = intentUrl;
+        } catch (e) {}
+        window.setTimeout(function () {
+          if (!document.hidden) {
+            showInAppModal(pageUrl);
+          }
+        }, 700);
+      }
+
+      if (link1) {
+        link1.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'apk'); });
+      }
+      if (link2) {
+        link2.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'worker'); });
+      }
+
+      // Khi da mo trong trinh duyet that (Chrome / Coc Coc / ...) co co ?autodl=... -> tu tai luon
+      if (!isInApp) {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var autodl = params.get('autodl');
+          if (autodl === 'apk' || autodl === 'worker') {
+            var targetEl = (autodl === 'worker') ? link2 : link1;
+            var dlHref = targetEl ? targetEl.getAttribute('href') : '';
+            params.delete('autodl');
+            var cleanSearch = params.toString();
+            var cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
+            try { window.history.replaceState(null, '', cleanUrl); } catch (e) {}
+            if (dlHref) {
+              var toast = document.createElement('div');
+              toast.className = 'pka-autodl-toast';
+              toast.textContent = '⬇️ Đang tự động tải MULucDia_PKAuto.apk...';
+              document.body.appendChild(toast);
+              window.setTimeout(function () {
+                window.location.href = dlHref;
+              }, 250);
+              window.setTimeout(function () {
+                if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+              }, 6000);
+            }
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+
 </body>
 </html>
