@@ -641,6 +641,27 @@
       font-size: 13px;
       font-weight: 700;
     }
+    .apk-dl-btn.alt {
+      grid-column: 1 / -1;
+      background: rgba(15, 23, 42, 0.58);
+      color: #fef08a;
+      border: 1px dashed rgba(253, 224, 71, 0.55);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: normal;
+      line-height: 1.3;
+      padding: 8px 10px;
+    }
+    .apk-install-tip {
+      font-size: 11px;
+      line-height: 1.35;
+      color: rgba(236, 253, 245, 0.92);
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 8px;
+      padding: 5px 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
     .btn-pc .desc { display: none !important; }
     @media (max-width: 640px) {
       .wrap { padding: 10px 10px 28px !important; }
@@ -794,7 +815,9 @@
             <div class="apk-link-list">
               <a class="apk-dl-btn primary" id="apkLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">⬇️ Link 1 (Chính)</a>
               <a class="apk-dl-btn backup" id="apkLinkBackup" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">⬇️ Link 2 (Dự phòng)</a>
+              <a class="apk-dl-btn alt" id="apkLinkAlt" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto_2.apk">🧩 Cài báo "Chưa được cài đặt"? Tải Bản 2 (Không đụng bản cũ)</a>
             </div>
+            <div class="apk-install-tip">💡 Máy Samsung: mở file bằng app <b>File của bạn</b> • Nếu bị chặn hãy tắt <b>Trình chặn tự động</b></div>
           </div>
         </div>
         <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
@@ -1006,7 +1029,7 @@
       </div>
       <div class="guide">
         <ul>
-          <li><strong>Android:</strong> Tải &amp; cài trực tiếp <code>MULucDia_PKAuto.apk</code> là chạy luôn (không cần tải tool PC).</li>
+          <li><strong>Android:</strong> Tải &amp; cài trực tiếp <code>MULucDia_PKAuto.apk</code> là chạy luôn. Nếu báo <em>"Ứng dụng chưa được cài đặt"</em> (do đụng bản game/mod cũ), hãy tải <strong>Bản 2 (<code>MULucDia_PKAuto_2.apk</code>)</strong> ngay trên nút tải để cài song song.</li>
           <li><strong>iOS:</strong> Tải <code>PKAuto_iOS.ipa</code> rồi cài qua <strong>Sideloadly / AltStore / ESign / TrollStore</strong>.</li>
           <li><strong>Máy tính (nhiều giả lập):</strong> Tải <code>PKAuto_APK.zip</code> → giải nén mở <code>PKAuto_APK.exe</code>, quản lý LDPlayer / BlueStacks / Nox / MEmu / MuMu.</li>
           <li><strong>Tự động cập nhật:</strong> Điện thoại tự kéo bản OTA mới khi mở game (hoặc kiểm tra tại Tab <strong>Hướng Dẫn</strong>); PC bấm <strong>↓ Update Tool</strong>.</li>
@@ -2234,6 +2257,7 @@
       var closeBtn = document.getElementById('pkaCloseInAppBtn');
       var link1 = document.getElementById('apkLinkPrimary');
       var link2 = document.getElementById('apkLinkBackup');
+      var linkAlt = document.getElementById('apkLinkAlt');
 
       function buildPageUrlWithFlag(flagVal) {
         try {
@@ -2302,14 +2326,17 @@
       if (link2) {
         link2.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'worker'); });
       }
+      if (linkAlt) {
+        linkAlt.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'alt'); });
+      }
 
       // Khi da mo trong trinh duyet that (Chrome / Coc Coc / ...) co co ?autodl=... -> tu tai luon
       if (!isInApp) {
         try {
           var params = new URLSearchParams(window.location.search);
           var autodl = params.get('autodl');
-          if (autodl === 'apk' || autodl === 'worker') {
-            var targetEl = (autodl === 'worker') ? link2 : link1;
+          if (autodl === 'apk' || autodl === 'worker' || autodl === 'alt') {
+            var targetEl = (autodl === 'worker') ? link2 : (autodl === 'alt' ? linkAlt : link1);
             var dlHref = targetEl ? targetEl.getAttribute('href') : '';
             params.delete('autodl');
             var cleanSearch = params.toString();
@@ -2318,7 +2345,9 @@
             if (dlHref) {
               var toast = document.createElement('div');
               toast.className = 'pka-autodl-toast';
-              toast.textContent = '⬇️ Đang tự động tải MULucDia_PKAuto.apk...';
+              toast.textContent = (autodl === 'alt')
+                ? '⬇️ Đang tự động tải MULucDia_PKAuto_2.apk...'
+                : '⬇️ Đang tự động tải MULucDia_PKAuto.apk...';
               document.body.appendChild(toast);
               window.setTimeout(function () {
                 window.location.href = dlHref;
