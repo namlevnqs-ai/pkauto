@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PKAuto — Auto MU Lục Địa VNG (Miễn Phí)</title>
+  <title>PKAuto — MU Lục Địa VNG &amp; MU Tranh Phong</title>
   <style>
     :root {
       --bg: #070c17;
@@ -792,54 +792,160 @@
     .hero h1 { margin-top: 2px !important; margin-bottom: 10px !important; }
     .zalo-bar { margin-top: 10px !important; }
 
+
+    /* PKAUTO_UNIFIED_2GAME_V4 */
+    .hero .free-pill { display: inline-flex !important; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(24px, 4.4vw, 35px) !important; margin: 2px 0 8px !important; line-height: 1.18 !important; }
+    .hero .sub { max-width: 680px; margin: 0 auto 18px; font-size: 14px; color: #cbd5e1; }
+    .pk2-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      text-align: left;
+    }
+    .pk2-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      min-width: 0;
+    }
+    .pk2-vng  { background: linear-gradient(155deg, rgba(22, 163, 74, 0.26), rgba(15, 23, 42, 0.96) 62%); border-color: rgba(74, 222, 128, 0.36); }
+    .pk2-mutp { background: linear-gradient(155deg, rgba(217, 119, 6, 0.26), rgba(15, 23, 42, 0.96) 62%); border-color: rgba(251, 191, 36, 0.38); }
+    .pk2-pc   { background: linear-gradient(155deg, rgba(2, 132, 199, 0.26), rgba(15, 23, 42, 0.96) 62%); border-color: rgba(56, 189, 248, 0.38); }
+    .pk2-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pk2-title { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; color: #f8fafc; line-height: 1.25; }
+    .pk2-title svg { flex-shrink: 0; }
+    .pk2-badge { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; white-space: nowrap; }
+    .pk2-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .pk2-row2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
+    .pk2-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .pk2-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .pk2-btn svg { flex-shrink: 0; }
+    .pk2-btn.green { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .pk2-btn.amber { background: linear-gradient(135deg, #d97706, #b45309); }
+    .pk2-btn.blue  { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .pk2-btn.violet { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .pk2-btn.ghost { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.35); color: #e2e8f0; }
+    .pk2-note { margin-top: auto; font-size: 11.5px; color: #94a3b8; line-height: 1.42; }
+    .pk2-note b { color: #cbd5e1; }
+    .pk2-note-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px dashed rgba(251, 191, 36, 0.38);
+      text-align: center;
+    }
+    .pk2-foot-links { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .pk2-zalo {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 999px;
+      text-decoration: none; font-size: 13px; font-weight: 700; color: #e0f2fe;
+      background: rgba(2, 132, 199, 0.22); border: 1px solid rgba(56, 189, 248, 0.45);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .pk2-zalo:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .pk2-meta { font-size: 12px; color: #94a3b8; }
+    .pk2-meta strong { color: #38bdf8; }
+    @media (max-width: 860px) {
+      .pk2-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="free-pill">MIỄN PHÍ 100% • TẢI LÀ SÀI LUÔN (KHÔNG CẦN KEY)</div>
-      <h1>PKAuto - Lục Địa VNG Free</h1>
+      <div class="free-pill">Dùng thử 1 ngày • Tự động cập nhật trong game • Tách riêng Key 2 game</div>
+      <h1>PKAuto — MU Lục Địa VNG &amp; MU Tranh Phong</h1>
       <p class="sub">
-        Menu nổi trực tiếp trên điện thoại Android / iOS &amp; Tool quản lý dàn giả lập PC.
-        Cài 1 lần duy nhất — mọi bản vá &amp; tính năng mới tự động cập nhật.
+        Menu nổi trực tiếp trên điện thoại &amp; Tool quản lý dàn giả lập PC dùng chung cho cả 2 game.
+        Cài 1 lần duy nhất — thêm nick ngay trong game khi cần.
       </p>
 
-      <div class="dl-grid">
-        <div class="apk-downloads">
-          <!-- PKAUTO_APK_CARD_HTML_V2 -->
-          <div class="apk-card">
-            <div class="apk-card-top">
-              <span class="title">📱 Tải Android (.APK)</span>
-              <span class="ver-tag" id="ver_apk">Cập nhật: 03/12 17:12</span>
+      <div class="pk2-grid">
+        <div class="pk2-card pk2-vng">
+          <div class="pk2-head">
+            <span class="pk2-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="m9 4-1.5-2"/><path d="m15 4 1.5-2"/></svg> MU Lục Địa VNG</span>
+            <span class="pk2-badge" id="ver_apk">Đang kiểm tra...</span>
+          </div>
+          <div class="pk2-actions">
+            <div class="pk2-row2">
+              <a class="pk2-btn green" id="apkLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Android (.APK)</a>
+              <a class="pk2-btn ghost" id="apkLinkBackup" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">Link dự phòng</a>
             </div>
-            <div class="apk-link-list">
-              <a class="apk-dl-btn primary" id="apkLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto.apk">⬇️ Link 1 (Chính)</a>
-              <a class="apk-dl-btn backup" id="apkLinkBackup" href="https://pkauto-key.namlevnqs.workers.dev/dl/MULucDia_PKAuto.apk">⬇️ Link 2 (Dự phòng)</a>
-              <a class="apk-dl-btn alt" id="apkLinkAlt" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/MULucDia_PKAuto_2.apk">🧩 Cài báo "Chưa được cài đặt"? Tải Bản 2 (Không đụng bản cũ)</a>
-            </div>
-            <div class="apk-install-tip">💡 Máy Samsung: mở file bằng app <b>File của bạn</b> • Nếu bị chặn hãy tắt <b>Trình chặn tự động</b></div>
+            <a class="pk2-btn violet" id="ipaLinkVng" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg> iPhone / iPad (.IPA) <span id="ver_ipa" style="font-weight:500;opacity:0.86;font-size:11px;"></span></a>
+          </div>
+          <div class="pk2-note">
+            <b>Mẹo cài:</b> Nếu báo <i>“Chưa được cài đặt”</i>, hãy gỡ bản gốc CH Play trước. Muốn treo nhiều nick? Bấm dấu <b>+</b> ngay trong game để tự tải thêm.<br />
+            <b>Máy Samsung:</b> mở bằng <i>File của bạn</i> và tắt <i>Trình chặn tự động</i>.
           </div>
         </div>
-        <a class="btn btn-ios" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_iOS.ipa">
-          <span class="title">🍎 Tải Bản iPhone / iPad (.IPA)</span>
-          <span class="desc">Cài qua Sideloadly / AltStore / ESign / TrollStore</span>
-          <span class="ver-tag" id="ver_ipa">Cập nhật: 03/12 17:12</span>
-        </a>
-        <a class="btn btn-pc" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_APK.zip">
-          <span class="title">💻 Tải Tool Giả Lập PC (.ZIP)</span>
-          <span class="desc">Quản lý nhiều giả lập • Đồng bộ cấu hình</span>
-          <span class="ver-tag" id="ver_pc">Cập nhật: 03/12 17:04</span>
-        </a>
+
+        <div class="pk2-card pk2-mutp">
+          <div class="pk2-head">
+            <span class="pk2-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="m9 4-1.5-2"/><path d="m15 4 1.5-2"/></svg> MU Tranh Phong</span>
+            <span class="pk2-badge" id="ver_mutp">Đang kiểm tra...</span>
+          </div>
+          <div class="pk2-actions">
+            <div class="pk2-row2">
+              <a class="pk2-btn amber" id="mutpLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto-mutranhphong/releases/latest/download/MUTranhPhong_PKAuto.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Android (.APK)</a>
+              <a class="pk2-btn ghost" id="mutpLinkBackup" href="https://pkauto-mutp-key.namlevnqs.workers.dev/dl/MUTranhPhong_PKAuto.apk">Link dự phòng</a>
+            </div>
+            <div class="pk2-note-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg> iOS: Đang chờ tệp .IPA gốc (trang chủ chỉ có TestFlight)</div>
+          </div>
+          <div class="pk2-note">
+            <b>Lưu ý giả lập:</b> APK MU Tranh Phong chạy chuẩn trên <b>LDPlayer 9</b> (Android 9 trở lên) hoặc điện thoại thật; không tương thích LDPlayer 4.
+          </div>
+        </div>
+
+        <div class="pk2-card pk2-pc">
+          <div class="pk2-head">
+            <span class="pk2-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg> Tool Giả Lập PC</span>
+            <span class="pk2-badge" id="ver_pc">Đang kiểm tra...</span>
+          </div>
+          <div class="pk2-actions">
+            <a class="pk2-btn blue" id="pcLinkPrimary" href="https://github.com/namlevnqs-ai/pkauto/releases/latest/download/PKAuto_APK.zip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Tải Tool PC (.ZIP)</a>
+            <a class="pk2-btn ghost" id="pcLinkBackup" href="https://pkauto-key.namlevnqs.workers.dev/dl/PKAuto_APK.zip">Link dự phòng</a>
+          </div>
+          <div class="pk2-note">
+            <b>Dùng chung 2 game:</b> Chuyển tab giữa <b>MU Lục Địa VNG</b> và <b>MU Tranh Phong</b> trên cùng 1 cửa sổ (Key 2 game tách riêng). Mở Tool tự cập nhật bản mới.
+          </div>
+        </div>
       </div>
 
-      <div class="ota-note" id="ver_ota">🔄 Bản vá Auto trong game (OTA mới nhất): <strong>2026.12.03.1649</strong> • Tự cập nhật khi mở game</div>
-
-      <div class="zalo-bar">
-        <a class="btn-zalo grp" href="https://github.com/namlevnqs-ai/pkauto-mutranhphong/releases/latest/download/MUTranhPhong_PKAuto.apk" target="_blank" rel="noopener">
-          ⬇️ Tải MU Tranh Phong (.APK)
+      <div class="pk2-foot-links">
+        <a class="pk2-zalo" href="https://zalo.me/g/oxcmvwlh5rzxnofv7udc" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Nhóm Zalo Cộng Đồng &amp; Hỗ Trợ
         </a>
+        <span class="pk2-meta" id="ver_ota_v2">OTA tự cập nhật trong game: đang kiểm tra...</span>
       </div>
     </div>
+
 
     <div class="section" id="huong-dan-tuong-tac">
       <div class="sec-head">
@@ -1029,16 +1135,17 @@
       </div>
       <div class="guide">
         <ul>
-          <li><strong>Android:</strong> Tải &amp; cài trực tiếp <code>MULucDia_PKAuto.apk</code> là chạy luôn. Nếu báo <em>"Ứng dụng chưa được cài đặt"</em> (do đụng bản game/mod cũ), hãy tải <strong>Bản 2 (<code>MULucDia_PKAuto_2.apk</code>)</strong> ngay trên nút tải để cài song song.</li>
-          <li><strong>iOS:</strong> Tải <code>PKAuto_iOS.ipa</code> rồi cài qua <strong>Sideloadly / AltStore / ESign / TrollStore</strong>.</li>
-          <li><strong>Máy tính (nhiều giả lập):</strong> Tải <code>PKAuto_APK.zip</code> → giải nén mở <code>PKAuto_APK.exe</code>, quản lý LDPlayer / BlueStacks / Nox / MEmu / MuMu.</li>
-          <li><strong>Tự động cập nhật:</strong> Điện thoại tự kéo bản OTA mới khi mở game (hoặc kiểm tra tại Tab <strong>Hướng Dẫn</strong>); PC bấm <strong>↓ Update Tool</strong>.</li>
+          <li><strong>MU Lục Địa VNG (Android):</strong> Tải &amp; cài trực tiếp <code>MULucDia_PKAuto.apk</code>. Nếu báo <em>"Chưa được cài đặt"</em>, gỡ bản gốc CH Play trước khi cài; muốn treo thêm nick hãy bấm dấu <strong>+</strong> ngay trong game.</li>
+          <li><strong>MU Tranh Phong (Android):</strong> Tải &amp; cài <code>MUTranhPhong_PKAuto.apk</code> (chạy chuẩn trên điện thoại thật hoặc <strong>LDPlayer 9</strong> — Android 9 trở lên).</li>
+          <li><strong>iOS (VNG):</strong> Tải <code>PKAuto_iOS.ipa</code> rồi cài qua <strong>Sideloadly / AltStore / ESign / TrollStore</strong>. <em>(MU Tranh Phong iOS đang chờ tệp .IPA gốc.)</em></li>
+          <li><strong>Máy tính (nhiều giả lập):</strong> Tải <code>PKAuto_APK.zip</code> → giải nén mở <code>PKAuto_APK.exe</code>, dùng chung cho cả 2 game (Key tách riêng).</li>
+          <li><strong>Tự động cập nhật:</strong> Điện thoại tự kéo bản OTA mới khi mở game (hoặc kiểm tra tại Tab <strong>Hướng Dẫn</strong>); PC mở lên tự cập nhật bản mới.</li>
         </ul>
       </div>
     </div>
 
     <footer>
-      PKAuto • MU Lục Địa VNG • Link tải luôn trỏ về bản mới nhất
+      PKAuto • MU Lục Địa VNG &amp; MU Tranh Phong • Link tải luôn trỏ về bản mới nhất
     </footer>
   </div>
 
@@ -1078,35 +1185,55 @@
           return p(vn.getUTCDate()) + '/' + p(vn.getUTCMonth() + 1) + ' ' + p(vn.getUTCHours()) + ':' + p(vn.getUTCMinutes());
         } catch (_) { return ''; }
       }
+      function pickLatest(byName, names) {
+        var best = 0, bestIso = '';
+        names.forEach(function (nm) {
+          var a = byName[nm];
+          if (a && a.updated_at) {
+            var t = Date.parse(a.updated_at) || 0;
+            if (t > best) { best = t; bestIso = a.updated_at; }
+          }
+        });
+        return bestIso ? fmtVnTime(bestIso) : '';
+      }
+      var otaVng = '', otaMutp = '';
+      function renderOta() {
+        var el = document.getElementById('ver_ota_v2');
+        if (!el) return;
+        var parts = [];
+        if (otaVng) parts.push('VNG: <strong>' + otaVng + '</strong>');
+        if (otaMutp) parts.push('Tranh Phong: <strong>' + otaMutp + '</strong>');
+        if (parts.length) el.innerHTML = 'Bản vá tự động trong game • ' + parts.join(' • ');
+      }
       fetch('https://api.github.com/repos/namlevnqs-ai/pkauto/releases/tags/latest')
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (rel) {
           if (!rel || !Array.isArray(rel.assets)) return;
           var byName = {};
           rel.assets.forEach(function (a) { byName[a.name] = a; });
-          var setVer = function (id, names) {
-            var el = document.getElementById(id);
-            if (!el) return;
-            var best = 0, bestIso = '';
-            names.forEach(function (nm) {
-              var a = byName[nm];
-              if (a && a.updated_at) {
-                var t = Date.parse(a.updated_at) || 0;
-                if (t > best) { best = t; bestIso = a.updated_at; }
-              }
-            });
-            var txt = bestIso ? fmtVnTime(bestIso) : '';
-            if (txt) el.textContent = 'Cập nhật: ' + txt;
-          };
-          setVer('ver_apk', ['MULucDia_PKAuto.apk']);
-          setVer('ver_ipa', ['PKAuto_iOS.ipa']);
-          setVer('ver_pc', ['PKAuto_APK.zip', 'PKAuto_APK.exe']);
-          var otaEl = document.getElementById('ver_ota');
-          var otaAsset = byName['apk_bridge.lua'];
-          if (otaEl && otaAsset && otaAsset.updated_at) {
-            var ot = fmtVnTime(otaAsset.updated_at);
-            if (ot) otaEl.innerHTML = '🔄 Bản vá Auto trong game (OTA mới nhất): <strong>' + ot + '</strong> • Tự cập nhật khi mở game';
-          }
+          var tApk = pickLatest(byName, ['MULucDia_PKAuto.apk']);
+          var tIpa = pickLatest(byName, ['PKAuto_iOS.ipa']);
+          var tPc = pickLatest(byName, ['PKAuto_Patch.zip', 'PKAuto_APK.zip', 'PKAuto_APK.exe']);
+          var eApk = document.getElementById('ver_apk');
+          var eIpa = document.getElementById('ver_ipa');
+          var ePc = document.getElementById('ver_pc');
+          if (eApk) eApk.textContent = tApk ? ('Cập nhật: ' + tApk) : 'Đang cập nhật';
+          if (eIpa && tIpa) eIpa.textContent = '• ' + tIpa;
+          if (ePc && tPc) ePc.textContent = 'Cập nhật: ' + tPc;
+          otaVng = pickLatest(byName, ['apk_bridge.lua']);
+          renderOta();
+        }).catch(function () {});
+      fetch('https://api.github.com/repos/namlevnqs-ai/pkauto-mutranhphong/releases/tags/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !Array.isArray(rel.assets)) return;
+          var byName = {};
+          rel.assets.forEach(function (a) { byName[a.name] = a; });
+          var tMutp = pickLatest(byName, ['MUTranhPhong_PKAuto.apk']);
+          var eMutp = document.getElementById('ver_mutp');
+          if (eMutp && tMutp) eMutp.textContent = 'Cập nhật: ' + tMutp;
+          otaMutp = pickLatest(byName, ['apk_bridge.lua']);
+          renderOta();
         }).catch(function () {});
     })();
 
@@ -2257,7 +2384,8 @@
       var closeBtn = document.getElementById('pkaCloseInAppBtn');
       var link1 = document.getElementById('apkLinkPrimary');
       var link2 = document.getElementById('apkLinkBackup');
-      var linkAlt = document.getElementById('apkLinkAlt');
+      var linkMutp1 = document.getElementById('mutpLinkPrimary');
+      var linkMutp2 = document.getElementById('mutpLinkBackup');
 
       function buildPageUrlWithFlag(flagVal) {
         try {
@@ -2326,8 +2454,11 @@
       if (link2) {
         link2.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'worker'); });
       }
-      if (linkAlt) {
-        linkAlt.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'alt'); });
+      if (linkMutp1) {
+        linkMutp1.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'mutp'); });
+      }
+      if (linkMutp2) {
+        linkMutp2.addEventListener('click', function (ev) { handleInAppDownloadClick(ev, 'mutp_worker'); });
       }
 
       // Khi da mo trong trinh duyet that (Chrome / Coc Coc / ...) co co ?autodl=... -> tu tai luon
@@ -2335,8 +2466,8 @@
         try {
           var params = new URLSearchParams(window.location.search);
           var autodl = params.get('autodl');
-          if (autodl === 'apk' || autodl === 'worker' || autodl === 'alt') {
-            var targetEl = (autodl === 'worker') ? link2 : (autodl === 'alt' ? linkAlt : link1);
+          if (autodl === 'apk' || autodl === 'worker' || autodl === 'mutp' || autodl === 'mutp_worker') {
+            var targetEl = (autodl === 'worker') ? link2 : (autodl === 'mutp' ? linkMutp1 : (autodl === 'mutp_worker' ? linkMutp2 : link1));
             var dlHref = targetEl ? targetEl.getAttribute('href') : '';
             params.delete('autodl');
             var cleanSearch = params.toString();
@@ -2345,9 +2476,9 @@
             if (dlHref) {
               var toast = document.createElement('div');
               toast.className = 'pka-autodl-toast';
-              toast.textContent = (autodl === 'alt')
-                ? '⬇️ Đang tự động tải MULucDia_PKAuto_2.apk...'
-                : '⬇️ Đang tự động tải MULucDia_PKAuto.apk...';
+              toast.textContent = (autodl === 'mutp' || autodl === 'mutp_worker')
+                ? 'Đang tự động tải MUTranhPhong_PKAuto.apk...'
+                : 'Đang tự động tải MULucDia_PKAuto.apk...';
               document.body.appendChild(toast);
               window.setTimeout(function () {
                 window.location.href = dlHref;
